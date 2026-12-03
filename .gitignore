@@ -1,0 +1,16 @@
+# Agentes / ferramentas locais
+.agents/
+skills-lock.json
+scripts/
+
+# Arquivos temporários, rascunhos e backups locais
+01-copy*.md
+design-system.html
+wireframe.html
+screencapture-matilha-digital-*.png
+v1/
+
+# Modelos 3D antigos e previews não utilizados
+v2/assets/3d/lightbulb_tree*
+v2/preview-*.html
+v2/05-image-prompts.md

@@ -1,0 +1,3608 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raphael Mola — Web Design Estratégico & UX de Alta Performance</title>
+  <meta name="description" content="Design de interfaces, UX estratégico e websites de alta performance para empresas e profissionais que buscam autoridade e captação de clientes.">
+  <link rel="shortcut icon" href="assets/img/icone_portifa_raphael.png" type="image/x-icon">
+
+  <!-- Open Graph / Meta Compartilhamento -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Raphael Mola — Web Design Estratégico & UX de Alta Performance">
+  <meta property="og:description" content="Sites que trazem cliente. Do comércio de bairro à startup. Atendimento direto com quem desenha e programa.">
+  <meta property="og:image" content="assets/img/og-ideia-que-brota.webp">
+  <!-- GSAP 3.14.2 & Plugins Oficiais -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/ScrollToPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/TextPlugin.min.js"></script>
+
+  <!-- Three.js WebGL 3D Engine (Hero 3D Interativo) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.146.0/examples/js/environments/RoomEnvironment.js"></script>
+
+  <style>
+    /* ==========================================================================
+       01. DECLARAÇÕES DE FONTES LOCAIS (@font-face WOFF2)
+       Carregamento 100% autônomo e local, sem dependência de CDNs externos
+       ========================================================================== */
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url('fonts/QGYvz_MVcBeNP4NJtEtq.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url('fonts/QGYvz_MVcBeNP4NJtEtq.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 800;
+      font-display: swap;
+      src: url('fonts/QGYvz_MVcBeNP4NJtEtq.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url('fonts/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url('fonts/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url('fonts/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    /* ==========================================================================
+       02. DESIGN SYSTEM TOKENS (CSS VARIABLES)
+       Cores Oficiais Raphael Mola: Dourado Âmbar (#DDAE18) + Dark Obsidian (#0F0F0F)
+       ========================================================================== */
+    :root {
+      /* Cor de Assinatura */
+      --color-primary: #DDAE18;
+      --color-primary-hover: #C5980F;
+      --color-primary-active: #AA820A;
+      --color-primary-light: #FBF7E7;
+      --color-primary-border: #EDDB85;
+      --color-primary-glow: rgba(221, 174, 24, 0.28);
+      --color-primary-contrast: #000000;
+
+      /* Dark Canvas (Fundos Escuros) */
+      --color-bg-dark: #0F0F0F;
+      --color-bg-dark-surface: #171717;
+      --color-bg-dark-elevated: #212121;
+      --color-bg-dark-glass: rgba(15, 15, 15, 0.88);
+      --color-border-dark-subtle: #242424;
+      --color-border-dark-default: #383838;
+
+      /* Light Canvas (Fundos Claros) */
+      --color-bg-light: #FFFFFF;
+      --color-bg-light-surface: #F8F9FA;
+      --color-bg-light-subtle: #F3F4F6;
+      --color-border-light-subtle: #E5E7EB;
+      --color-border-light-default: #D1D5DB;
+
+      /* Tipografia Dark */
+      --color-text-dark-title: #FFFFFF;
+      --color-text-dark-body: #ECECEC;
+      --color-text-dark-muted: #8E8E8E;
+
+      /* Tipografia Light */
+      --color-text-light-title: #111827;
+      --color-text-light-body: #374151;
+      --color-text-light-muted: #6B7280;
+
+      /* Tipografia */
+      --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'SF Mono', Consolas, monospace;
+
+      /* Escala Tipográfica Fluida */
+      --text-display: clamp(2.35rem, 5.2vw, 4.5rem);
+      --text-h1: clamp(1.9rem, 3.6vw, 3.25rem);
+      --text-h2: clamp(1.45rem, 2.5vw, 2.25rem);
+      --text-h3: clamp(1.18rem, 1.8vw, 1.5rem);
+      --text-body-lead: clamp(1.05rem, 1.2vw, 1.18rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+      --text-xs: 0.75rem;
+
+      /* Geometria & Raio (Apple / Linear Craft) */
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-pill: 9999px;
+
+      /* Layout & Grid Ultra-Wide */
+      --container-max: 1560px;
+      --gutter: clamp(1rem, 2.5vw, 2.25rem);
+      --section-spacing-y: clamp(4.5rem, 8vw, 7.5rem);
+
+      /* Sombras & Profundidade */
+      --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.28);
+      --shadow-elevated: 0 14px 40px rgba(0, 0, 0, 0.45);
+      --shadow-light-card: 0 10px 30px rgba(0, 0, 0, 0.05);
+      --shadow-glow: 0 0 35px var(--color-primary-glow);
+      --blur-glass: blur(14px);
+
+      /* Transições Suaves */
+      --ease-signature: cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-base: 0.3s var(--ease-signature);
+    }
+
+    /* ==========================================================================
+       03. RESET & ESTILOS GERAIS
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: auto;
+      background-color: var(--color-bg-dark);
+      color: var(--color-text-dark-body);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--color-bg-dark);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    ::selection {
+      background-color: var(--color-primary);
+      color: #000000;
+    }
+
+    img, picture {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition-base), border-color var(--transition-base), background-color var(--transition-base);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* Grão analógico refinado sutil de fundo */
+    .bg-film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    /* Container Ultra-Wide */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+
+    /* ==========================================================================
+       04. COMPONENTES VISUAIS (BOTÕES, BADGES, CARDS)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.9rem 1.85rem;
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition-base);
+      min-height: 48px; /* Touch target acessível */
+      white-space: nowrap;
+    }
+
+    /* Botão Primário Dourado */
+    .btn-primary {
+      background-color: var(--color-primary);
+      color: var(--color-primary-contrast);
+      border: 1px solid var(--color-primary);
+      box-shadow: 0 4px 18px var(--color-primary-glow);
+    }
+    .btn-primary:hover {
+      background-color: var(--color-primary-hover);
+      border-color: var(--color-primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px var(--color-primary-glow);
+    }
+
+    /* Botão Secundário Dark Outline */
+    .btn-secondary-dark {
+      background-color: transparent;
+      color: var(--color-text-dark-title);
+      border: 1px solid var(--color-border-dark-default);
+    }
+    .btn-secondary-dark:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      background-color: rgba(221, 174, 24, 0.06);
+    }
+
+    /* Botão Secundário Light Outline */
+    .btn-secondary-light {
+      background-color: transparent;
+      color: var(--color-text-light-title);
+      border: 1px solid var(--color-border-light-default);
+    }
+    .btn-secondary-light:hover {
+      border-color: #000000;
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+
+    /* Badges de Status / Eyebrows */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+
+    .badge-gold {
+      background-color: rgba(221, 174, 24, 0.12);
+      border: 1px solid rgba(221, 174, 24, 0.35);
+      color: var(--color-primary);
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--color-primary);
+      box-shadow: 0 0 8px var(--color-primary);
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+      display: block;
+    }
+
+    .section-dark .section-eyebrow { color: var(--color-primary); }
+    .section-light .section-eyebrow { color: #8A6505; }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: var(--text-h2);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 1rem;
+      max-width: 980px;
+    }
+
+    .section-dark .section-title { color: var(--color-text-dark-title); }
+    .section-light .section-title { color: var(--color-text-light-title); }
+
+    .section-subtitle {
+      font-size: var(--text-body-lead);
+      line-height: 1.6;
+      max-width: 860px;
+      margin-bottom: 3.25rem;
+    }
+
+    .section-dark .section-subtitle { color: var(--color-text-dark-muted); }
+    .section-light .section-subtitle { color: var(--color-text-light-muted); }
+
+    /* ==========================================================================
+       05. SEÇÕES ALTERNADAS (RITMO EDITORIAL DARK VS LIGHT)
+       ========================================================================== */
+    .section-dark {
+      background-color: var(--color-bg-dark);
+      color: var(--color-text-dark-body);
+      padding: var(--section-spacing-y) 0;
+      border-bottom: 1px solid var(--color-border-dark-subtle);
+      position: relative;
+    }
+
+    .section-light {
+      background-color: var(--color-bg-light);
+      color: var(--color-text-light-body);
+      padding: var(--section-spacing-y) 0;
+      border-bottom: 1px solid var(--color-border-light-subtle);
+      position: relative;
+    }
+
+    /* ==========================================================================
+       06. HEADER & NAVEGAÇÃO NÃO-FIXA
+       Posicionamento relativo no topo da página (sem menu fixo no scroll)
+       ========================================================================== */
+    .site-header {
+      position: relative;
+      z-index: 50;
+      background-color: var(--color-bg-dark);
+      border-bottom: 1px solid var(--color-border-dark-subtle);
+      padding: 1.25rem 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .header-logo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+
+    .header-logo-img {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+      list-style: none;
+    }
+
+    .header-nav a {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--color-text-dark-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .header-nav a:hover {
+      color: var(--color-primary);
+    }
+
+    /* Menu Hamburger Mobile */
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text-dark-title);
+      font-size: 1.5rem;
+    }
+
+    @media (max-width: 860px) {
+      .header-nav { display: none; }
+      .header-cta-desktop { display: none; }
+      .menu-toggle { display: inline-flex; }
+
+      .header-nav.is-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--color-bg-dark);
+        border-bottom: 1px solid var(--color-border-dark-default);
+        padding: 2rem var(--gutter);
+        gap: 1.5rem;
+        box-shadow: var(--shadow-elevated);
+      }
+    }
+
+    /* ==========================================================================
+       07. HERO SECTION (DARK CLEAN • OBJETO 3D INTERATIVO WEBGL)
+       ========================================================================== */
+    .hero-section {
+      background-color: #090909;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: clamp(1.75rem, 3.2vw, 2.75rem) 0 clamp(1.75rem, 2.8vw, 2.5rem) 0;
+    }
+
+    .hero-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 72% 48%, rgba(221, 174, 24, 0.16) 0%, rgba(221, 174, 24, 0.04) 36%, transparent 64%),
+        radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.03) 0%, transparent 45%),
+        linear-gradient(to bottom, transparent 82%, #090909 100%);
+      pointer-events: none;
+    }
+
+    .hero-3d-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      align-items: center;
+    }
+
+    .hero-copy-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero-h1-clean {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5.6vw, 5.15rem);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.038em;
+      color: #FFFFFF;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-h1-clean .gold-accent {
+      color: var(--color-primary);
+    }
+
+    .hero-lead-clean {
+      font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+      color: var(--color-text-dark-muted);
+      line-height: 1.68;
+      max-width: 540px;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-cta-row .btn-ghost-clean {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.9rem 1.5rem;
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .hero-cta-row .btn-ghost-clean:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      background: rgba(221, 174, 24, 0.05);
+    }
+
+    /* Palco 3D WebGL Interativo — Maior e mais impactante */
+    .hero-3d-stage-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(410px, 58vh, 560px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-3d-aura {
+      position: absolute;
+      width: 78%;
+      height: 78%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(221, 174, 24, 0.24) 0%, rgba(221, 174, 24, 0.06) 46%, transparent 72%);
+      filter: blur(44px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #hero3dCanvasWrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    #hero3dCanvasWrap:active {
+      cursor: grabbing;
+    }
+
+    #hero3dCanvasWrap canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      outline: none;
+    }
+
+    /* Transição fluida para os Projetos espiando logo abaixo da Hero no desktop */
+    #projetos {
+      padding-top: clamp(1rem, 2vw, 1.75rem);
+    }
+
+    .hero-3d-loader {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .hero-3d-spinner {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid rgba(221, 174, 24, 0.18);
+      border-top-color: var(--color-primary);
+      animation: heroSpin 0.85s linear infinite;
+    }
+
+    @keyframes heroSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .hero-3d-loader.is-done {
+      opacity: 0;
+    }
+
+    @media (max-width: 960px) {
+      .hero-section {
+        min-height: auto;
+        padding-top: 2rem;
+      }
+      .hero-3d-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .hero-3d-stage-wrap {
+        order: -1;
+        height: 340px;
+      }
+      .hero-copy-col {
+        align-items: flex-start;
+      }
+    }
+
+    /* ==========================================================================
+       08. O PROBLEMA & MÉTRICAS (LIGHT • RESPIRO EDITORIAL)
+       ========================================================================== */
+    .problem-content {
+      max-width: 1040px;
+      margin-bottom: 4rem;
+    }
+
+    .problem-body {
+      font-size: var(--text-body-lead);
+      color: var(--color-text-light-body);
+      line-height: 1.65;
+      margin-top: 1.25rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2.5rem;
+      padding-top: 3.25rem;
+      border-top: 1px solid var(--color-border-light-subtle);
+    }
+
+    .metric-card {
+      border-left: 3px solid var(--color-primary);
+      padding-left: 1.5rem;
+    }
+
+    .metric-val {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4.2vw, 3.4rem);
+      font-weight: 800;
+      color: var(--color-text-light-title);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.03em;
+    }
+
+    .metric-lbl {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-text-light-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       09. PROJETOS EM DESTAQUE (DARK • VITRINE IMERSIVA COM STACKING)
+       ========================================================================== */
+    /* ==========================================================================
+       09. PROJETOS EM DESTAQUE — DOUBLE IMAGE SHOWCASE (INSPIRAÇÃO EMELINE)
+       ========================================================================== */
+    .emeline-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5rem 3.75rem;
+      align-items: start;
+    }
+
+    .emeline-showcase-item {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .emeline-showcase-outer {
+      position: relative;
+      padding-left: 11%;
+      padding-bottom: 2.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Quadro Desktop Limpo com Hover Scroll (compositing isolado 60/120fps) */
+    .emeline-desktop-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 11.5;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #121212;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
+      contain: layout paint;
+      isolation: isolate;
+    }
+
+    .emeline-showcase-item:hover .emeline-desktop-frame {
+      border-color: rgba(221, 174, 24, 0.45);
+      box-shadow: 0 34px 85px rgba(0, 0, 0, 0.85), 0 0 32px rgba(221, 174, 24, 0.12);
+    }
+
+    .emeline-desktop-scroll-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      will-change: transform;
+    }
+
+    /* Dica discreta de hover (sem backdrop-filter para 0 drop de FPS) */
+    .emeline-scroll-hint {
+      position: absolute;
+      bottom: 0.9rem;
+      right: 0.9rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(10, 10, 10, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .emeline-showcase-item:hover .emeline-scroll-hint {
+      opacity: 0;
+    }
+
+    /* Mockup Mobile Estático Sobreposto na Lateral Esquerda */
+    .emeline-mobile-mockup {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 28%;
+      max-width: 168px;
+      min-width: 108px;
+      aspect-ratio: 9 / 18.8;
+      background: #141414;
+      border-radius: 22px;
+      padding: 6px;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(0, 0, 0, 0.5);
+      z-index: 3;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .emeline-mobile-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #080808;
+      position: relative;
+    }
+
+    .emeline-mobile-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* Rodapé Editorial Limpo abaixo da composição (igual ao Emeline) */
+    .emeline-showcase-meta {
+      padding-left: 11%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .emeline-showcase-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--color-primary);
+      letter-spacing: 0.08em;
+    }
+
+    .emeline-showcase-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .emeline-showcase-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      transition: color 0.25s ease;
+    }
+
+    .emeline-showcase-item:hover .emeline-showcase-title {
+      color: var(--color-primary);
+    }
+
+    .emeline-showcase-arrow {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.45);
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .emeline-showcase-item:hover .emeline-showcase-arrow {
+      color: var(--color-primary);
+      transform: translate(4px, -4px);
+    }
+
+    .emeline-showcase-sub {
+      font-size: 0.9rem;
+      color: var(--color-text-dark-muted);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 920px) {
+      .emeline-showcase-grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+      }
+      .emeline-showcase-outer {
+        padding-left: 9%;
+        padding-bottom: 1.75rem;
+      }
+      .emeline-showcase-meta {
+        padding-left: 9%;
+      }
+      .emeline-mobile-mockup {
+        width: 26%;
+        border-radius: 18px;
+        padding: 5px;
+      }
+      .emeline-mobile-screen {
+        border-radius: 13px;
+      }
+    }
+
+    /* ==========================================================================
+       10. DOIS FORMATOS DE PROJETO (LIGHT • OFERTA HÍBRIDA SAMPA + CAPI)
+       ========================================================================== */
+    .offers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 2.25rem;
+      align-items: stretch;
+      margin-bottom: 2.5rem;
+    }
+
+    .offer-card {
+      border: 1px solid var(--color-border-light-default);
+      border-radius: var(--radius-lg);
+      padding: clamp(2rem, 3.5vw, 3.25rem);
+      background-color: var(--color-bg-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+      position: relative;
+      box-shadow: var(--shadow-light-card);
+    }
+
+    /* Destaque Tech no Card Sob Medida */
+    .offer-card.featured {
+      background-color: #FAFAFA;
+      border: 2px solid #111111;
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.09);
+    }
+
+    .offer-visual-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 190px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+      background: #F3F4F6;
+    }
+
+    .offer-card.featured .offer-visual-thumb {
+      border: 1px solid rgba(221, 174, 24, 0.35);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+    }
+
+    .offer-visual-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .offer-card:hover .offer-visual-thumb img {
+      transform: scale(1.03);
+    }
+
+    .offer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-border-light-default);
+      color: var(--color-text-light-title);
+      margin-bottom: 1rem;
+      width: fit-content;
+    }
+
+    .offer-badge.badge-featured {
+      background-color: #111111;
+      color: #FFFFFF;
+      border-color: #111111;
+    }
+
+    .offer-title {
+      font-family: var(--font-display);
+      font-size: var(--text-h2);
+      font-weight: 800;
+      color: var(--color-text-light-title);
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .offer-audience {
+      font-size: var(--text-sm);
+      color: var(--color-text-light-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .offer-features-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      margin-bottom: 2rem;
+      border-top: 1px solid var(--color-border-light-subtle);
+      padding-top: 1.75rem;
+    }
+
+    .offer-feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: var(--text-body);
+      color: var(--color-text-light-body);
+      line-height: 1.45;
+    }
+
+    .check-icon {
+      color: var(--color-primary);
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+    }
+
+    .offer-meta-box {
+      background: #F9FAFB;
+      border: 1px solid var(--color-border-light-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-text-light-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .offer-card.featured .offer-meta-box {
+      background: #FFFFFF;
+      border-color: var(--color-border-light-default);
+    }
+
+    .offer-meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .offer-meta-row strong {
+      color: var(--color-text-light-title);
+    }
+
+    /* Faixa de Recorrência Integrada */
+    .offer-recurrent-strip {
+      background: var(--color-bg-light-surface);
+      border: 1px dashed var(--color-border-light-default);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: var(--text-sm);
+      color: var(--color-text-light-body);
+    }
+
+    .recurrent-highlight {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+    }
+
+    .recurrent-highlight strong {
+      color: var(--color-text-light-title);
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .offers-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ==========================================================================
+       11. COMO FUNCIONA (DARK • PREVISIBILIDADE COM TEXTURA SUTIL)
+       ========================================================================== */
+    .process-section {
+      background-color: var(--color-bg-dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .process-bg-texture {
+      position: absolute;
+      inset: 0;
+      opacity: 0.08;
+      background-image: url('assets/img/processo-crescimento.webp');
+      background-size: cover;
+      background-position: center;
+      filter: blur(1.5px) brightness(0.65);
+      pointer-events: none;
+    }
+
+    /* Linha do Tempo Visual em 4 Estágios (Obra Panorâmica) */
+    .process-visual-timeline-banner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 21 / 9;
+      max-height: 480px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(221, 174, 24, 0.25);
+      margin-bottom: 3.5rem;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65), 0 0 35px rgba(221, 174, 24, 0.08);
+      background: #0B0B0B;
+      position: relative;
+      z-index: 2;
+    }
+
+    .process-timeline-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 80%;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .process-visual-timeline-banner:hover .process-timeline-img {
+      transform: scale(1.015);
+    }
+
+
+
+    .process-timeline-markers {
+      position: absolute;
+      bottom: 1rem;
+      left: 0;
+      right: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 0 1.5rem;
+      pointer-events: none;
+      gap: 1rem;
+    }
+
+    .process-timeline-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--color-primary);
+      background: rgba(15, 15, 15, 0.88);
+      backdrop-filter: var(--blur-glass);
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(221, 174, 24, 0.35);
+      width: fit-content;
+      letter-spacing: 0.04em;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    @media (max-width: 820px) {
+      .process-visual-timeline-banner {
+        aspect-ratio: 16 / 9;
+        max-height: 290px;
+        margin-bottom: 2rem;
+      }
+      .process-timeline-img {
+        object-position: center 72%;
+      }
+      .process-timeline-markers {
+        display: none;
+      }
+    }
+
+    .process-timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.75rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .process-step-box {
+      background-color: var(--color-bg-dark-surface);
+      border: 1px solid var(--color-border-dark-default);
+      border-radius: var(--radius-md);
+      padding: 2.25rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: transform var(--transition-base), border-color var(--transition-base);
+    }
+
+    .process-step-box:hover {
+      border-color: rgba(221, 174, 24, 0.5);
+      transform: translateY(-3px);
+    }
+
+    .process-step-indicator {
+      font-family: var(--font-mono);
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      border-bottom: 2px solid var(--color-border-dark-subtle);
+      padding-bottom: 0.65rem;
+      margin-bottom: 0.35rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .process-step-name {
+      font-family: var(--font-display);
+      font-size: var(--text-body-lead);
+      font-weight: 700;
+      color: var(--color-text-dark-title);
+    }
+
+    .process-step-body {
+      font-size: var(--text-sm);
+      color: var(--color-text-dark-muted);
+      line-height: 1.6;
+    }
+
+    .process-timeline-footer {
+      margin-top: 3rem;
+      padding: 1.25rem 2rem;
+      border: 1px dashed var(--color-border-dark-default);
+      border-radius: var(--radius-md);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-text-dark-muted);
+      background-color: rgba(23, 23, 23, 0.45);
+      position: relative;
+      z-index: 2;
+    }
+
+    .process-timeline-footer strong {
+      color: var(--color-primary);
+    }
+
+    /* ==========================================================================
+       12. QUEM SOU EU / SOBRE (LIGHT • AUTORIDADE HUMANA, CRAFT & REDES SOCIAIS)
+       ========================================================================== */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: clamp(2rem, 4.5vw, 4.5rem);
+      align-items: start;
+    }
+
+    /* Coluna Esquerda: Retrato Compacto & Social Card */
+    .about-visual-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid var(--color-border-light-default);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 280px;
+      width: 100%;
+    }
+
+    .about-portrait-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1.15;
+      max-height: 270px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #E5E7EB;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .about-portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .about-visual-card:hover .about-portrait-img {
+      transform: scale(1.03);
+    }
+
+    .about-status-badge {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      background: rgba(17, 24, 39, 0.9);
+      backdrop-filter: var(--blur-glass);
+      color: #FFFFFF;
+      border: 1px solid rgba(221, 174, 24, 0.45);
+      border-radius: var(--radius-pill);
+      padding: 0.25rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .about-status-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #22C55E;
+      box-shadow: 0 0 8px #22C55E;
+      display: inline-block;
+    }
+
+    .about-profile-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .about-name {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--color-text-light-title);
+      letter-spacing: -0.02em;
+    }
+
+    .about-role-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--color-text-light-muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* Redes Sociais do Raphael com Ícones SVG */
+    .about-social-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--color-border-light-subtle);
+    }
+
+    .about-social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.65rem 0.5rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      border: 1px solid var(--color-border-light-default);
+      background-color: #F9FAFB;
+      color: var(--color-text-light-title);
+      transition: all var(--transition-base);
+      white-space: nowrap;
+    }
+
+    .about-social-btn:hover {
+      background-color: #111827;
+      color: #FFFFFF;
+      border-color: #111827;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .about-social-icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      display: block;
+      transition: transform 0.2s ease;
+    }
+
+    .about-social-btn:hover .about-social-icon {
+      transform: scale(1.1);
+    }
+
+    /* Coluna Direita: Narrativa Editorial */
+    .about-story {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .about-lead {
+      font-size: var(--text-body-lead);
+      color: var(--color-text-light-body);
+      line-height: 1.65;
+    }
+
+    .about-lead strong {
+      color: var(--color-text-light-title);
+      font-weight: 700;
+    }
+
+    .about-pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin: 1rem 0;
+    }
+
+    .about-pillar-card {
+      background: #FFFFFF;
+      border: 1px solid var(--color-border-light-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+      transition: border-color var(--transition-base), transform var(--transition-base);
+    }
+
+    .about-pillar-card:hover {
+      border-color: var(--color-primary);
+      transform: translateY(-2px);
+    }
+
+    .about-pillar-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--color-text-light-title);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .about-pillar-title span.pillar-icon {
+      color: var(--color-primary);
+      font-size: 1.15rem;
+    }
+
+    .about-pillar-desc {
+      font-size: var(--text-sm);
+      color: var(--color-text-light-muted);
+      line-height: 1.55;
+    }
+
+    .about-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 960px) {
+      .about-layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .about-visual-card {
+        max-width: 280px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .about-social-links {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       13. FAQ (LIGHT • ACESSIBILIDADE WCAG NATIVA VIA DETAILS/SUMMARY)
+       ========================================================================== */
+    .faq-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      max-width: 1040px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--color-border-light-default);
+      border-radius: var(--radius-md);
+      background-color: var(--color-bg-light);
+      overflow: hidden;
+      transition: border-color var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .faq-item[open] {
+      border-color: #111111;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    }
+
+    .faq-question {
+      padding: 1.5rem 1.75rem;
+      font-family: var(--font-display);
+      font-size: var(--text-body-lead);
+      font-weight: 700;
+      color: var(--color-text-light-title);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      user-select: none;
+    }
+
+    .faq-question::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-icon-arrow {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--color-primary);
+      transition: transform var(--transition-base);
+    }
+
+    .faq-item[open] .faq-icon-arrow {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      padding: 0 1.75rem 1.75rem 1.75rem;
+      font-size: var(--text-body);
+      color: var(--color-text-light-body);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       13. CONTATO & DIAGNÓSTICO (DARK • DUPLO CANAL WHATSAPP + FORM)
+       ========================================================================== */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+      background-color: var(--color-bg-dark-surface);
+      border: 1px solid var(--color-border-dark-default);
+      border-radius: var(--radius-lg);
+      padding: clamp(2.25rem, 5vw, 4.5rem);
+      box-shadow: var(--shadow-elevated);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Elemento Orgânico Decorativo (Ramos e Vidro no Canto Superior • PNG Transparente) */
+    .contact-corner-decor {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: clamp(240px, 32vw, 420px);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.95;
+      transform: translate(4%, -4%);
+      -webkit-mask-image: radial-gradient(circle at 85% 15%, black 45%, rgba(0, 0, 0, 0.75) 70%, transparent 95%);
+      mask-image: radial-gradient(circle at 85% 15%, black 45%, rgba(0, 0, 0, 0.75) 70%, transparent 95%);
+    }
+
+    .contact-corner-decor img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .contact-corner-decor {
+        opacity: 0.35;
+        width: 180px;
+        transform: translate(12%, -12%);
+      }
+    }
+
+    .contact-direct-box {
+      margin-top: 2.75rem;
+      padding-top: 2.25rem;
+      border-top: 1px solid var(--color-border-dark-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      color: var(--color-text-dark-muted);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background-color: #0A0A0A;
+      border: 1px solid var(--color-border-dark-default);
+      color: var(--color-text-dark-title);
+      padding: 0.95rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: var(--text-body);
+      outline: none;
+      transition: border-color var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 14px var(--color-primary-glow);
+    }
+
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23DDAE18' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      cursor: pointer;
+    }
+
+    .form-microcopy {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-text-dark-muted);
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 960px) {
+      .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    /* ==========================================================================
+       14. RODAPÉ OFICIAL (DARK • ASSINATURA DA MARCA)
+       ========================================================================== */
+    .site-footer {
+      background-color: #080808;
+      border-top: 1px solid var(--color-border-dark-subtle);
+      padding: 3.75rem 0 2.5rem 0;
+      color: var(--color-text-dark-muted);
+      font-size: var(--text-sm);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.75rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--color-primary);
+    }
+
+    .footer-copyright {
+      margin-top: 2.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--color-border-dark-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+    }
+
+    /* ==========================================================================
+       14. MOTION DESIGN & ANIMAÇÕES GSAP (HELPERS & MICRO-INTERACTIONS)
+       ========================================================================== */
+    /* 3D Perspective Context */
+    .hero-grid {
+      perspective: 1200px;
+    }
+    .hero-visual-frame {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .hero-floating-badge {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* ==========================================================================
+       TIPOGRAFIA DOURADA SÓLIDA E FOSCA (HERO & DESTAQUES EM FUNDO PRETO)
+       Cor sólida #DDAE18 limpa, sem animações de shimmer, pulsação ou brilho glow
+       ========================================================================== */
+    .gold-glow,
+    .text-shimmer-gold {
+      color: var(--color-primary);
+      background: none !important;
+      -webkit-text-fill-color: initial !important;
+      text-shadow: none !important;
+      filter: none !important;
+      display: inline;
+    }
+
+    /* Eyebrows dos Títulos nas Seções Dark (Sólido Fosco) */
+    .section-dark .section-eyebrow {
+      color: var(--color-primary);
+      background: none !important;
+      -webkit-text-fill-color: initial !important;
+      letter-spacing: 0.1em;
+      filter: none !important;
+    }
+
+    /* Destaques das Métricas dos Cases em Fundo Preto (Sólido Fosco) */
+    .case-card-metrics strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--color-primary);
+      background: none !important;
+      -webkit-text-fill-color: initial !important;
+      filter: none !important;
+    }
+
+    /* Números das Etapas no Processo (Sólido Fosco) */
+    .process-step-indicator span {
+      color: var(--color-primary);
+      background: none !important;
+      -webkit-text-fill-color: initial !important;
+      filter: none !important;
+    }
+
+    /* Badges na Hero (Sólido Fosco) */
+    .badge-gold span:not(.badge-dot),
+    .hero-floating-badge span:not(.badge-dot) {
+      color: var(--color-primary);
+      background: none !important;
+      -webkit-text-fill-color: initial !important;
+    }
+
+    /* ==========================================================================
+       NAVEGAÇÃO LATERAL NOTION (TRAÇOS MINIMALISTAS • SEM CÁPSULA / SEM FUNDO)
+       Inspirado no outline lateral do Notion: apenas traços finos colados à direita
+       ========================================================================== */
+    .side-toc-nav {
+      position: fixed;
+      right: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%) translateX(15px);
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      padding: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .side-toc-nav.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .side-toc-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 9px;
+    }
+
+    .side-toc-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .side-toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 4px 0 4px 14px;
+      text-decoration: none;
+      position: relative;
+    }
+
+    /* Traço Horizontal Estilo Notion */
+    .side-toc-dash {
+      display: block;
+      width: 14px;
+      height: 2px;
+      border-radius: 2px;
+      background: rgba(145, 145, 145, 0.55);
+      transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+      box-shadow: 0 0 1px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Hover no Link */
+    .side-toc-link:hover .side-toc-dash {
+      width: 22px;
+      background: #DDAE18;
+    }
+
+    /* Traço da Seção Ativa */
+    .side-toc-item.is-active .side-toc-dash {
+      width: 26px;
+      background: #DDAE18;
+    }
+
+    /* Tooltip Lateral à Esquerda do Traço */
+    .side-toc-tooltip {
+      position: absolute;
+      right: calc(100% + 0.75rem);
+      top: 50%;
+      transform: translateY(-50%) translateX(6px);
+      background: rgba(18, 18, 18, 0.95);
+      color: #EDEDED;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      border: 1px solid rgba(221, 174, 24, 0.3);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .side-toc-link:hover .side-toc-tooltip,
+    .side-toc-link:focus-visible .side-toc-tooltip {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    /* ==========================================================================
+       BOTÃO VOLTAR AO TOPO (COMPACTO, DISCRETO, CANTO INFERIOR DIREITO)
+       Aparece exclusivamente após rolar para fora da Hero
+       ========================================================================== */
+    .back-to-top-btn {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(18, 18, 18, 0.88);
+      border: 1px solid rgba(221, 174, 24, 0.35);
+      color: #DDAE18;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 900;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px) scale(0.92);
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .back-to-top-btn.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .back-to-top-btn:hover {
+      background: rgba(221, 174, 24, 0.18);
+      border-color: #DDAE18;
+      color: #FFFFFF;
+      transform: translateY(-3px) scale(1.05);
+    }
+
+    .back-to-top-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 2.2;
+      transition: transform 0.2s ease;
+    }
+
+    .back-to-top-btn:hover svg {
+      transform: translateY(-2px);
+    }
+
+    /* Responsividade: Ocultar TOC Lateral em Telas Menores */
+    @media (max-width: 900px) {
+      .side-toc-nav {
+        display: none !important;
+      }
+      .back-to-top-btn {
+        right: 1rem;
+        bottom: 1rem;
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    /* Featured Card Subtle Breathing Aura */
+    @keyframes featuredAura {
+      0%, 100% {
+        box-shadow: 0 0 30px rgba(221, 174, 24, 0.15), var(--shadow-elevated);
+      }
+      50% {
+        box-shadow: 0 0 45px rgba(221, 174, 24, 0.35), var(--shadow-elevated);
+      }
+    }
+    .offer-card.featured {
+      animation: featuredAura 4s ease-in-out infinite;
+    }
+
+    /* Microinteração Magnética em Botões */
+    .btn {
+      will-change: transform;
+    }
+
+    /* Accessibility: Prefers Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .gold-glow, .offer-card.featured {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navegação Lateral Rápida (Estilo Notion TOC • Visível após sair da Hero) -->
+  <nav class="side-toc-nav" id="sideNav" aria-label="Navegação lateral rápida">
+    <ul>
+      <li class="side-toc-item" data-section="hero">
+        <a href="#hero" class="side-toc-link" aria-label="Seção Início">
+          <span class="side-toc-dash"></span>
+          <span class="side-toc-tooltip">Início</span>
+        </a>
+      </li>
+      <li class="side-toc-item" data-section="problema">
+        <a href="#problema" class="side-toc-link" aria-label="Seção O Diagnóstico">
+          <span class="side-toc-dash"></span>
+          <span class="side-toc-tooltip">O Diagnóstico</span>
+        </a>
+      </li>
+      <li class="side-toc-item" data-section="projetos">
+        <a href="#projetos" class="side-toc-link" aria-label="Seção Projetos">
+          <span class="side-toc-dash"></span>
+          <span class="side-toc-tooltip">Projetos</span>
+        </a>
+      </li>
+      <li class="side-toc-item" data-section="formatos">
+        <a href="#formatos" class="side-toc-link" aria-label="Seção Formatos">
+          <span class="side-toc-dash"></span>
+          <span class="side-toc-tooltip">Formatos</span>
+        </a>
+      </li>
+      <li class="side-toc-item" data-section="processo">
+        <a href="#processo" class="side-toc-link" aria-label="Seção Como Funciona">
+          <span class="side-toc-dash"></span>
+          <span class="side-toc-tooltip">Como Funciona</span>
+        </a>
+      </li>
+      <li class="side-toc-item" data-section="sobre">
+        <a href="#sobre" class="side-toc-link" aria-label="Seção Quem Sou Eu">
+          <span class="side-toc-dash"></span>
+          <span class="side-toc-tooltip">Quem Sou Eu</span>
+        </a>
+      </li>
+      <li class="side-toc-item" data-section="faq">
+        <a href="#faq" class="side-toc-link" aria-label="Seção Dúvidas">
+          <span class="side-toc-dash"></span>
+          <span class="side-toc-tooltip">Dúvidas</span>
+        </a>
+      </li>
+      <li class="side-toc-item" data-section="contato">
+        <a href="#contato" class="side-toc-link" aria-label="Seção Diagnóstico Gratuito">
+          <span class="side-toc-dash"></span>
+          <span class="side-toc-tooltip">Diagnóstico Gratuito</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Botão Flutuante Voltar ao Topo (Visível após sair da Hero) -->
+  <button class="back-to-top-btn" id="backToTopBtn" aria-label="Voltar ao início da página">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </button>
+
+  <!-- Textura Analógica Fixa -->
+  <div class="bg-film-grain" aria-hidden="true"></div>
+
+  <!-- ====================================================================
+       HEADER DO SITE (STICKY • DARK COM LOGO OFICIAL RAPHAEL HENRICK)
+       ==================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      
+      <!-- Logo Oficial com Texto Branco e Linhas Douradas -->
+      <a href="#hero" class="header-logo-link" aria-label="Raphael Mola - Início">
+        <img 
+          src="assets/img/logo_raphael_henrick.png" 
+          alt="Raphael Henrick Mola - Web Design e UX" 
+          class="header-logo-img"
+          width="180" 
+          height="38"
+          loading="eager"
+        >
+      </a>
+
+      <!-- Navegação Principal Desktop -->
+      <nav aria-label="Navegação Principal">
+        <ul class="header-nav" id="main-nav">
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#formatos">Formatos</a></li>
+          <li><a href="#processo">Como Funciona</a></li>
+          <li><a href="#sobre">Quem Sou Eu</a></li>
+          <li><a href="#faq">Dúvidas</a></li>
+        </ul>
+      </nav>
+
+      <!-- Botão CTA Superior -->
+      <div class="header-cta-desktop">
+        <a href="#contato" class="btn btn-primary" style="padding: 0.65rem 1.35rem; font-size: 0.8rem;">
+          QUERO MEU DIAGNÓSTICO →
+        </a>
+      </div>
+
+      <!-- Toggle Mobile -->
+      <button class="menu-toggle" aria-label="Abrir menu de navegação" onclick="document.getElementById('main-nav').classList.toggle('is-open')">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ====================================================================
+         01. HERO SECTION (DARK CLEAN • OBJETO 3D INTERATIVO)
+         ==================================================================== -->
+    <section class="section-dark hero-section" id="hero">
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-3d-grid">
+
+          <!-- Coluna Esquerda: Posicionamento Editorial Clean -->
+          <div class="hero-copy-col">
+            <h1 class="hero-h1-clean">
+              Web design <span class="gold-accent">sob medida</span> para o seu negócio
+            </h1>
+
+            <p class="hero-lead-clean">
+              Cada projeto nasce da necessidade real da sua empresa. Uno design elegante, código limpo e alta performance para entregar uma experiência funcional feita para durar.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#projetos" class="btn btn-primary">
+                VER PROJETOS ↓
+              </a>
+              <a href="#contato" class="btn-ghost-clean">
+                Iniciar diagnóstico →
+              </a>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Palco 3D Interativo (lampada-3d-rapha-mola.glb) -->
+          <div class="hero-3d-stage-wrap">
+            <div class="hero-3d-aura" aria-hidden="true"></div>
+            <div class="hero-3d-loader" id="hero3dLoader" aria-hidden="true">
+              <div class="hero-3d-spinner"></div>
+            </div>
+            <div id="hero3dCanvasWrap" aria-label="Objeto 3D interativo de lâmpada orgânica"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         02. PROJETOS EM DESTAQUE (DARK • VITRINE PRIMEIRO, TÍTULO DEPOIS)
+         ==================================================================== -->
+    <section class="section-dark" id="projetos">
+      <div class="container">
+
+        <div class="emeline-showcase-grid">
+
+          <!-- Case 01: Champions Oficial -->
+          <a href="case-champions.html" class="emeline-showcase-item" aria-label="Ver estudo de caso Champions Oficial">
+            <div class="emeline-showcase-outer">
+              <div class="emeline-desktop-frame">
+                <img
+                  src="assets/champions-home-v2.jpg"
+                  alt="Página Desktop Champions Oficial"
+                  class="emeline-desktop-scroll-img"
+                  loading="eager"
+                  decoding="async"
+                >
+                <span class="emeline-scroll-hint">Passe o mouse para navegar</span>
+              </div>
+              <div class="emeline-mobile-mockup" aria-hidden="true">
+                <div class="emeline-mobile-screen">
+                  <img
+                    src="assets/img/champions/screencapture-champions-oficial-2025-02-26-20_49_28.png"
+                    alt="Versão Mobile Champions Oficial"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="emeline-showcase-meta">
+              <span class="emeline-showcase-num">01</span>
+              <div class="emeline-showcase-title-row">
+                <h3 class="emeline-showcase-title">Champions Oficial</h3>
+                <span class="emeline-showcase-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="emeline-showcase-sub">Vitrine Digital &amp; Catálogo • +68% em pedidos diretos</p>
+            </div>
+          </a>
+
+          <!-- Case 02: TKS Tecnologia -->
+          <a href="case-tks.html" class="emeline-showcase-item" aria-label="Ver estudo de caso TKS Tecnologia">
+            <div class="emeline-showcase-outer">
+              <div class="emeline-desktop-frame">
+                <img
+                  src="assets/tks-home-v1.jpg"
+                  alt="Página Desktop TKS Tecnologia"
+                  class="emeline-desktop-scroll-img"
+                  loading="eager"
+                  decoding="async"
+                >
+                <span class="emeline-scroll-hint">Passe o mouse para navegar</span>
+              </div>
+              <div class="emeline-mobile-mockup" aria-hidden="true">
+                <div class="emeline-mobile-screen">
+                  <img
+                    src="assets/tks-mobile-v1.jpg"
+                    alt="Versão Mobile TKS Tecnologia"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="emeline-showcase-meta">
+              <span class="emeline-showcase-num">02</span>
+              <div class="emeline-showcase-title-row">
+                <h3 class="emeline-showcase-title">TKS Tecnologia</h3>
+                <span class="emeline-showcase-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="emeline-showcase-sub">Portal B2B &amp; Catálogo Industrial • +180% em cotações</p>
+            </div>
+          </a>
+
+          <!-- Case 03: Kor People -->
+          <a href="case-kor-people.html" class="emeline-showcase-item" aria-label="Ver estudo de caso Kor People">
+            <div class="emeline-showcase-outer">
+              <div class="emeline-desktop-frame">
+                <img
+                  src="assets/img/kor-people/kor-people-home-desktop.png"
+                  alt="Página Desktop Kor People"
+                  class="emeline-desktop-scroll-img"
+                  loading="eager"
+                  decoding="async"
+                >
+                <span class="emeline-scroll-hint">Passe o mouse para navegar</span>
+              </div>
+              <div class="emeline-mobile-mockup" aria-hidden="true">
+                <div class="emeline-mobile-screen">
+                  <img
+                    src="assets/img/kor-people/kor-people-home-home-mobile.PNG"
+                    alt="Versão Mobile Kor People"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="emeline-showcase-meta">
+              <span class="emeline-showcase-num">03</span>
+              <div class="emeline-showcase-title-row">
+                <h3 class="emeline-showcase-title">Kor People</h3>
+                <span class="emeline-showcase-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p class="emeline-showcase-sub">SaaS B2B &amp; HR Tech • +140% em solicitações de orçamento</p>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- Título & Contexto Editorial abaixo dos projetos (inversão intencional estilo Capi WebCraft) -->
+        <div style="margin-top: 4.5rem; padding-top: 3rem; border-top: 1px solid rgba(255, 255, 255, 0.08); max-width: 720px;">
+          <span class="section-eyebrow">// PROJETOS</span>
+          <h2 class="section-title">
+            Cada entrega desenhada para o momento real do negócio
+          </h2>
+          <p class="section-subtitle">
+            Passe o mouse sobre qualquer tela acima para explorar a navegação completa ou clique para ver o estudo de caso detalhado.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         03. O PROBLEMA & MÉTRICAS (LIGHT • RESPIRO EDITORIAL)
+         ==================================================================== -->
+    <section class="section-light" id="problema">
+      <div class="container">
+        
+        <div class="problem-content">
+          <span class="section-eyebrow">// O PROBLEMA</span>
+          <h2 class="section-title">
+            Site bonito que não gera contato vira despesa.
+          </h2>
+          <p class="problem-body">
+            Template lento perde quem chega pelo celular. Site conceitual demais esconde o botão de contato. Eu desenho cada página pensando no clique que vira conversa no WhatsApp ou pedido de orçamento.
+          </p>
+        </div>
+
+        <!-- Grade de Métricas Reais da Trajetória -->
+        <div class="metrics-grid">
+          
+          <div class="metric-card">
+            <div class="metric-val">9+ Anos</div>
+            <div class="metric-lbl">Em marketing, estratégia e UX</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-val">+40 Sites</div>
+            <div class="metric-lbl">Entregues com foco em retorno real</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-val">90+</div>
+            <div class="metric-lbl">De nota no Google PageSpeed em toda entrega</div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-val">100%</div>
+            <div class="metric-lbl">Código feito sob medida (sem templates inchados)</div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         04. DOIS FORMATOS DE PROJETO (LIGHT • OFERTA HÍBRIDA SAMPA + CAPI)
+         ==================================================================== -->
+    <section class="section-light" id="formatos">
+      <div class="container">
+        
+        <div style="margin-bottom: 3.5rem;">
+          <span class="section-eyebrow">// FORMATOS</span>
+          <h2 class="section-title">
+            Escolha o formato do seu momento.
+          </h2>
+          <p class="section-subtitle">
+            Os dois têm o mesmo padrão de design e velocidade. Muda a profundidade do projeto.
+          </p>
+        </div>
+
+        <div class="offers-grid">
+
+          <!-- Card A: Site Essencial (DNA Sampa Webcraft) -->
+          <div class="offer-card">
+            <div>
+              <div class="offer-visual-thumb">
+                <picture>
+                  <source type="image/webp" srcset="assets/img/formato-essencial.webp">
+                  <img 
+                    src="assets/img/formato-essencial.jpg" 
+                    alt="Parede branca de cal iluminada pela luz do dia com broto de hera crescendo de fissura dourada e painel fino de vidro fosco flutuante" 
+                    width="1400" 
+                    height="788" 
+                    loading="lazy" 
+                    decoding="async"
+                  >
+                </picture>
+              </div>
+
+              <div class="offer-badge">// FORMATO ESSENCIAL • ÁGIL</div>
+              <h3 class="offer-title">Site Essencial</h3>
+              <p class="offer-audience">
+                Para comércios de bairro, clínicas, prestadores de serviço e profissionais liberais.
+              </p>
+
+              <ul class="offer-features-list">
+                <li class="offer-feature-item">
+                  <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <div>Landing page de alta conversão ou site institucional de até 5 páginas</div>
+                </li>
+                <li class="offer-feature-item">
+                  <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <div>Botão de WhatsApp e Google Meu Negócio devidamente configurados</div>
+                </li>
+                <li class="offer-feature-item">
+                  <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <div>Painel simples e intuitivo para você editar textos e fotos sem medo</div>
+                </li>
+                <li class="offer-feature-item">
+                  <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <div>Performance móvel de ponta (Google PageSpeed 90+ garantido)</div>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="offer-meta-box">
+                <div class="offer-meta-row">
+                  <span>PRAZO ESTIMADO:</span>
+                  <strong>5 a 10 dias úteis</strong>
+                </div>
+                <div class="offer-meta-row">
+                  <span>PAGAMENTO:</span>
+                  <strong>40% de sinal, 60% na entrega</strong>
+                </div>
+                <div class="offer-meta-row">
+                  <span>INVESTIMENTO:</span>
+                  <strong>A partir de R$ 1.490 / sob consulta</strong>
+                </div>
+              </div>
+
+              <a href="#contato" class="btn btn-secondary-light" style="width: 100%;">
+                QUERO UM SITE ESSENCIAL →
+              </a>
+            </div>
+          </div>
+
+          <!-- Card B: Projeto Sob Medida (DNA Capi-webcraft • Destaque Tech) -->
+          <div class="offer-card featured">
+            <div>
+              <div class="offer-visual-thumb">
+                <picture>
+                  <source type="image/webp" srcset="assets/img/formato-sob-medida.webp">
+                  <img 
+                    src="assets/img/formato-sob-medida.jpg" 
+                    alt="Trepadeira de hera madura ramificada como a copa de uma árvore em parede grafite, com pontas douradas, filetes de ouro e painéis de vidro fosco flutuantes" 
+                    width="1400" 
+                    height="788" 
+                    loading="lazy" 
+                    decoding="async"
+                  >
+                </picture>
+              </div>
+
+              <div class="offer-badge badge-featured">★ SOB MEDIDA • DESTAQUE TECH</div>
+              <h3 class="offer-title">Projeto Sob Medida</h3>
+              <p class="offer-audience">
+                Para startups, scale-ups, SaaS B2B, consultorias e empresas de alto ticket em escala.
+              </p>
+
+              <ul class="offer-features-list">
+                <li class="offer-feature-item">
+                  <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <div>Estratégia, copywriting persuasivo e arquitetura de conversão sob medida</div>
+                </li>
+                <li class="offer-feature-item">
+                  <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <div>Interface exclusiva com animações e microinterações cinematográficas</div>
+                </li>
+                <li class="offer-feature-item">
+                  <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <div>Integrações avançadas: CRM, Pixel, Analytics, APIs e Sheet Monkey</div>
+                </li>
+                <li class="offer-feature-item">
+                  <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <div>Acessibilidade WCAG nível AA e homologação assistida de lançamento</div>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="offer-meta-box">
+                <div class="offer-meta-row">
+                  <span>PRAZO ESTIMADO:</span>
+                  <strong>3 a 4 semanas</strong>
+                </div>
+                <div class="offer-meta-row">
+                  <span>FORMATO:</span>
+                  <strong>Escopo consultivo personalizado</strong>
+                </div>
+                <div class="offer-meta-row">
+                  <span>INVESTIMENTO:</span>
+                  <strong>Sob proposta (a partir de R$ 5.000)</strong>
+                </div>
+              </div>
+
+              <a href="#contato" class="btn btn-primary" style="width: 100%;">
+                QUERO UMA PROPOSTA SOB MEDIDA →
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Faixa de Recorrência Integrada -->
+        <div class="offer-recurrent-strip">
+          <div class="recurrent-highlight">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--color-primary); flex-shrink:0;"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            <div>
+              <strong>Manutenção Mensal • R$ 297/mês</strong> — Hospedagem de alta velocidade, backups diários automáticos, ajustes contínuos de conteúdo e relatório de acessos. Opcional nos dois formatos.
+            </div>
+          </div>
+
+          <a href="#contato" class="btn btn-secondary-light" style="padding: 0.65rem 1.35rem; font-size: var(--text-xs); white-space: nowrap;">
+            INCLUIR NO DIAGNÓSTICO →
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         05. COMO FUNCIONA (DARK • PREVISIBILIDADE COM TEXTURA SUTIL)
+         ==================================================================== -->
+    <section class="section-dark process-section" id="processo">
+      <div class="process-bg-texture" aria-hidden="true"></div>
+
+      <div class="container">
+        
+        <div style="margin-bottom: 3.25rem; position: relative; z-index: 2;">
+          <span class="section-eyebrow">// PROCESSO</span>
+          <h2 class="section-title">
+            Quatro etapas, prazo combinado no primeiro dia.
+          </h2>
+          <p class="section-subtitle">
+            Você não precisa entender de código nem de termos técnicos. Eu cuido de ponta a ponta com clareza e transparência.
+          </p>
+        </div>
+
+        <!-- Linha do Tempo Visual em 4 Estágios (Ideia que Brota) -->
+        <div class="process-visual-timeline-banner">
+          <picture>
+            <source type="image/webp" srcset="assets/img/processo-crescimento.webp">
+            <img 
+              src="assets/img/processo-crescimento.jpg" 
+              alt="Linha do tempo visual em quatro estágios de crescimento: do primeiro broto saindo da fissura dourada até a copa densa e luminosa de hera" 
+              class="process-timeline-img"
+              width="2400" 
+              height="1340" 
+              loading="lazy"
+            >
+          </picture>
+          <div class="process-timeline-markers">
+            <span class="process-timeline-tag">01. Diagnóstico</span>
+            <span class="process-timeline-tag">02. Estrutura</span>
+            <span class="process-timeline-tag">03. Design</span>
+            <span class="process-timeline-tag">04. Lançamento</span>
+          </div>
+        </div>
+
+        <div class="process-timeline-grid">
+          
+          <div class="process-step-box">
+            <div class="process-step-indicator">
+              <span>01</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <h4 class="process-step-name">Diagnóstico</h4>
+            <p class="process-step-body">
+              Uma conversa estratégica para entender seu negócio, seu cliente e seus concorrentes diretos antes de qualquer linha.
+            </p>
+          </div>
+
+          <div class="process-step-box">
+            <div class="process-step-indicator">
+              <span>02</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            </div>
+            <h4 class="process-step-name">Estrutura e Texto</h4>
+            <p class="process-step-body">
+              Defino o que a página diz e em que ordem, criando o copywriting e o wireframe antes de colocar qualquer cor.
+            </p>
+          </div>
+
+          <div class="process-step-box">
+            <div class="process-step-indicator">
+              <span>03</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path><circle cx="12" cy="12" r="4"></circle></svg>
+            </div>
+            <h4 class="process-step-name">Design</h4>
+            <p class="process-step-body">
+              Você aprova o visual exclusivo e as microinterações cinematográficas diretamente em um protótipo navegável.
+            </p>
+          </div>
+
+          <div class="process-step-box">
+            <div class="process-step-indicator">
+              <span>04</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            </div>
+            <h4 class="process-step-name">Lançamento</h4>
+            <p class="process-step-body">
+              Desenvolvimento limpo, testes rigorosos de velocidade móvel, Analytics, Pixel e publicação oficial no ar.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="process-timeline-footer">
+          ⚡ <strong>Prazos Estimados:</strong> Formato Essencial: 5 a 10 dias úteis • Formato Sob Medida: 3 a 4 semanas • Atendimento direto comigo do início ao fim
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         06. QUEM SOU EU / SOBRE (LIGHT • CRAFT, AUTORIDADE & REDES SOCIAIS)
+         ==================================================================== -->
+    <section class="section-light" id="sobre">
+      <div class="container">
+        
+        <div class="about-layout">
+          
+          <!-- Coluna Visual: Retrato, Credenciais & Redes Sociais -->
+          <div>
+            <div class="about-visual-card">
+              
+              <div class="about-portrait-frame">
+                <picture>
+                  <source type="image/webp" srcset="assets/img/raphael-henrick.webp">
+                  <img 
+                    src="assets/img/raphael-henrick.jpg" 
+                    alt="Raphael Henrick Mola - Publicitário, Especialista em UX e Desenvolvedor Front-end" 
+                    class="about-portrait-img"
+                    width="800" 
+                    height="988" 
+                    loading="lazy" 
+                    decoding="async"
+                  >
+                </picture>
+
+                <div class="about-status-badge">
+                  <span class="about-status-pulse"></span>
+                  <span>DISPONÍVEL PARA PROJETOS</span>
+                </div>
+              </div>
+
+              <div class="about-profile-meta">
+                <h3 class="about-name">Raphael Henrick Mola</h3>
+                <span class="about-role-tag">// PUBLICITÁRIO, UX DESIGNER & DEV</span>
+              </div>
+
+              <!-- Links Oficiais para Redes Sociais -->
+              <div class="about-social-links">
+                
+                <a 
+                  href="https://www.linkedin.com/in/rapha-henrick/" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  class="about-social-btn"
+                  aria-label="Acessar o perfil de Raphael Henrick no LinkedIn"
+                >
+                  <img src="assets/img/linkedin.svg" alt="" width="18" height="18" class="about-social-icon">
+                  <span>LinkedIn ↗</span>
+                </a>
+
+                <a 
+                  href="https://www.behance.net/raphaelhenrick" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  class="about-social-btn"
+                  aria-label="Acessar o portfólio de Raphael Henrick no Behance"
+                >
+                  <img src="assets/img/behance.svg" alt="" width="18" height="18" class="about-social-icon">
+                  <span>Behance ↗</span>
+                </a>
+
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Coluna de Narrativa Editorial e Pilares -->
+          <div class="about-story">
+            
+            <div>
+              <span class="section-eyebrow">// QUEM SOU EU</span>
+              <h2 class="section-title">
+                Design de agência com atendimento direto de quem faz.
+              </h2>
+            </div>
+
+            <p class="about-lead">
+              Sou o <strong>Raphael Henrick Mola</strong>. Publicitário de formação com mais de <strong>9 anos de experiência</strong> integrando estratégia de comunicação, design de experiência (UX) e desenvolvimento web.
+            </p>
+
+            <p style="color: var(--color-text-light-body); font-size: var(--text-body); line-height: 1.65;">
+              Cansei de ver empresas frustradas com o modelo tradicional de agência: reuniões intermináveis com gerentes de conta, telefone sem fio entre o atendimento e a equipe técnica, e no final um site genérico feito em templates lentos que não geram pedidos reais.
+            </p>
+
+            <p style="color: var(--color-text-light-body); font-size: var(--text-body); line-height: 1.65;">
+              Aqui o formato é direto e transparente: <strong>você senta à mesa comigo do início ao fim</strong>. Eu penso a arquitetura de conversão, escrevo o copywriting persuasivo, desenho a interface exclusiva e programo o código limpo do seu site.
+            </p>
+
+            <!-- 3 Pilares do Craft -->
+            <div class="about-pillars-grid">
+              
+              <div class="about-pillar-card">
+                <div class="about-pillar-title">
+                  <span class="pillar-icon">✦</span>
+                  <span>Visão de Negócio</span>
+                </div>
+                <p class="about-pillar-desc">
+                  Design não é só estética. Cada bloco e chamada para ação é pensado para gerar autoridade e guiar o cliente até a conversa no WhatsApp.
+                </p>
+              </div>
+
+              <div class="about-pillar-card">
+                <div class="about-pillar-title">
+                  <span class="pillar-icon">⚡</span>
+                  <span>Código Próprio & Leve</span>
+                </div>
+                <p class="about-pillar-desc">
+                  Zero construtores pesados. Código sob medida, acessível (WCAG AA) e ultra veloz, com nota 90+ garantida no Google PageSpeed.
+                </p>
+              </div>
+
+              <div class="about-pillar-card">
+                <div class="about-pillar-title">
+                  <span class="pillar-icon">🤝</span>
+                  <span>Parceria Sem Ruído</span>
+                </div>
+                <p class="about-pillar-desc">
+                  Atendimento ágil pelo WhatsApp direto com quem executa. Prazos combinados no primeiro dia e suporte contínuo após a entrega.
+                </p>
+              </div>
+
+            </div>
+
+            <!-- Botão de Ação -->
+            <div class="about-actions">
+              <a href="#contato" class="btn btn-primary">
+                QUERO CONVERSAR COM O RAPHAEL →
+              </a>
+              <span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-light-muted);">
+                Sem intermediários • Resposta em até 24h úteis
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         07. FAQ — PERGUNTAS FREQUENTES (LIGHT • ACESSIBILIDADE WCAG NATIVA)
+         ==================================================================== -->
+    <section class="section-light" id="faq">
+      <div class="container">
+        
+        <div style="margin-bottom: 3.5rem;">
+          <span class="section-eyebrow">// DÚVIDAS FREQUENTES</span>
+          <h2 class="section-title">
+            Perguntas frequentes antes de iniciar o projeto.
+          </h2>
+        </div>
+
+        <div class="faq-stack">
+          
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>Quanto tempo leva para o site ficar pronto?</span>
+              <svg class="faq-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              O prazo médio é de 3 a 4 semanas, desde a reunião de diagnóstico inicial até a publicação oficial no ar com todas as integrações. Para o formato Essencial, a entrega ocorre entre 5 e 10 dias úteis.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Eu consigo editar os textos do site depois?</span>
+              <svg class="faq-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              Sim. A estrutura é feita para que você ou sua equipe possam atualizar textos, imagens e contatos com facilidade e sem medo de quebrar o layout.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>O site já vem adaptado para celular?</span>
+              <svg class="faq-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              100%. Mais de 70% dos acessos acontecem em smartphones; o projeto é desenhado 'mobile-first' com a mesma atenção e refinamento da versão desktop.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Como funciona a hospedagem e o domínio?</span>
+              <svg class="faq-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              Eu configuro tudo com você. O site roda na infraestrutura global da Netlify com certificado de segurança SSL gratuito e velocidade máxima.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Qual é a forma de pagamento?</span>
+              <svg class="faq-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <div class="faq-answer">
+              Trabalhamos com entrada + parcelamento por etapas de entrega (sinal no início e restante na aprovação final do projeto).
+            </div>
+          </details>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         07. CONTATO & DIAGNÓSTICO (DARK • DUPLO CANAL WHATSAPP + FORM)
+         ==================================================================== -->
+    <section class="section-dark" id="contato">
+      <div class="container">
+        
+        <div class="contact-layout">
+          
+          <!-- Elemento Orgânico Decorativo (Ramos e Vidro no Canto Superior • PNG Transparente) -->
+          <div class="contact-corner-decor" aria-hidden="true">
+            <img src="assets/img/contato-ramos-canto.png" alt="" loading="lazy" width="1200" height="670">
+          </div>
+          
+          <!-- Coluna de Informações e Canal Direto -->
+          <div>
+            <span class="section-eyebrow">// CONTATO</span>
+            <h2 class="section-title">
+              Me conta sobre o seu negócio.
+            </h2>
+            <p style="color: var(--color-text-dark-muted); font-size: var(--text-body-lead); line-height: 1.6; margin-bottom: 2rem;">
+              Respondo em até 24h úteis com o formato ideal e uma estimativa de investimento para o seu momento.
+            </p>
+
+            <div class="contact-direct-box">
+              <span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-dark-muted);">PREFERE AGILIDADE NO WHATSAPP?</span>
+              
+              <a href="https://wa.me/5511999999999?text=Ol%C3%A1%20Raphael,%20gostaria%20de%20um%20diagn%C3%B3stico%20para%20o%20meu%20site" target="_blank" rel="noopener" class="btn btn-primary" style="width: fit-content;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                <span>CHAMAR NO WHATSAPP →</span>
+              </a>
+
+              <div style="font-size: var(--text-xs); color: var(--color-text-dark-muted); margin-top: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span>contato@raphaelmola.com.br</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulário Sheet Monkey Integrado com Seletor de Formato -->
+          <form 
+            class="form-grid" 
+            action="https://api.sheetmonkey.io/form/YOUR_ENDPOINT" 
+            method="POST"
+            onsubmit="event.preventDefault(); alert('Obrigado! Seu pedido de diagnóstico foi registrado. Retornarei em até 24h úteis.');"
+          >
+            
+            <div class="form-group">
+              <label class="form-label" for="form-nome">Nome Completo *</label>
+              <input type="text" id="form-nome" name="Nome" class="form-input" placeholder="Ex: Raphael Mola" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="form-whatsapp">WhatsApp com DDD *</label>
+              <input type="tel" id="form-whatsapp" name="WhatsApp" class="form-input" placeholder="(11) 99999-9999" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="form-email">E-mail Profissional *</label>
+              <input type="email" id="form-email" name="Email" class="form-input" placeholder="seu@empresa.com" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="form-formato">Qual formato te interessa? *</label>
+              <select id="form-formato" name="Formato" class="form-select" required>
+                <option value="" disabled selected>Selecione uma opção...</option>
+                <option value="Site Essencial">Site Essencial (Pequenos negócios / Rápido / 5 a 10 dias)</option>
+                <option value="Projeto Sob Medida">Projeto Sob Medida (Startups / B2B / Custom)</option>
+                <option value="Ainda não sei">Ainda não sei (Quero recomendação no diagnóstico)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="form-mensagem">Conte em poucas linhas o que você precisa *</label>
+              <textarea id="form-mensagem" name="Mensagem" rows="3" class="form-textarea" placeholder="Descreva seu momento atual, prazos e metas..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+              ENVIAR E RECEBER DIAGNÓSTICO →
+            </button>
+
+            <div class="form-microcopy">
+              [Endpoint Integrado: Sheet Monkey → SIM Hub / Google Sheets]
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================================================================
+       08. RODAPÉ OFICIAL (DARK • ASSINATURA DA MARCA)
+       ==================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        
+        <!-- Logo e Assinatura -->
+        <div class="footer-brand">
+          <a href="#hero" aria-label="Voltar ao início">
+            <img 
+              src="assets/img/logo_raphael_henrick.png" 
+              alt="Raphael Henrick Mola" 
+              height="36" 
+              width="170" 
+              loading="lazy"
+            >
+          </a>
+          <span>Raphael Mola • Design, UX e desenvolvimento de sites que trazem cliente.</span>
+        </div>
+
+        <!-- Links Institucionais -->
+        <ul class="footer-links">
+          <li><a href="#hero">Início</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#formatos">Formatos</a></li>
+          <li><a href="#processo">Como Funciona</a></li>
+          <li><a href="#sobre">Quem Sou Eu</a></li>
+          <li><a href="#faq">Dúvidas</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a href="https://www.linkedin.com/in/rapha-henrick/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+          <li><a href="https://www.behance.net/raphaelhenrick" target="_blank" rel="noopener noreferrer">Behance ↗</a></li>
+        </ul>
+
+      </div>
+
+      <div class="footer-copyright">
+        <div>© 2026 Raphael Mola. Todos os direitos reservados.</div>
+        <div>Código sob medida • Performance 90+ • Acessibilidade WCAG AA</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       ORQUESTRAÇÃO DE ANIMAÇÕES GSAP 3.14.2 (AWWWARDS / CREATIVE DEV)
+       ==================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 00. Verificação de Acessibilidade (Reduced Motion)
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) {
+        console.log('[Motion] Prefers-reduced-motion ativo. Animações desabilitadas.');
+        return;
+      }
+
+      // Registro Oficial dos Plugins GSAP
+      gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, SplitText, TextPlugin);
+
+      // 01. Navegação Lateral & Botão Voltar ao Topo (Aparecem exclusivamente após sair da Hero)
+      const sideNav = document.getElementById('sideNav');
+      const backToTopBtn = document.getElementById('backToTopBtn');
+
+      if (sideNav || backToTopBtn) {
+        ScrollTrigger.create({
+          trigger: '#hero',
+          start: 'bottom 100px', // Ativa suavemente quando a Hero está saindo da viewport
+          onLeave: () => {
+            if (sideNav) sideNav.classList.add('is-visible');
+            if (backToTopBtn) backToTopBtn.classList.add('is-visible');
+          },
+          onEnterBack: () => {
+            if (sideNav) sideNav.classList.remove('is-visible');
+            if (backToTopBtn) backToTopBtn.classList.remove('is-visible');
+          }
+        });
+      }
+
+      // Rastreamento de Seção Ativa na Navegação Lateral
+      const tocItems = document.querySelectorAll('.side-toc-item');
+      if (tocItems.length > 0) {
+        const setActiveToc = (targetItem) => {
+          tocItems.forEach(item => item.classList.remove('is-active'));
+          if (targetItem) targetItem.classList.add('is-active');
+        };
+
+        tocItems.forEach(item => {
+          const secId = item.getAttribute('data-section');
+          const secEl = document.getElementById(secId);
+          if (secEl) {
+            ScrollTrigger.create({
+              trigger: secEl,
+              start: 'top 50%',
+              end: 'bottom 50%',
+              onEnter: () => setActiveToc(item),
+              onEnterBack: () => setActiveToc(item)
+            });
+          }
+        });
+      }
+
+      // Microinteração do Botão Voltar ao Topo
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          gsap.to(window, {
+            duration: 0.65,
+            scrollTo: { y: 0, autoKill: true },
+            ease: 'power2.out'
+          });
+        });
+      }
+
+      // 03. Entrada Clean da Hero Section
+      gsap.fromTo('.hero-h1-clean, .hero-lead-clean, .hero-cta-row',
+        { y: 22, opacity: 0 },
+        { y: 0, opacity: 1, stagger: 0.09, duration: 0.85, ease: 'power3.out', clearProps: 'transform,opacity' }
+      );
+
+      // 04. Palco 3D Interativo WebGL (Three.js + lampada-3d-rapha-mola.glb)
+      (function initHero3D() {
+        const container = document.getElementById('hero3dCanvasWrap');
+        const loaderEl = document.getElementById('hero3dLoader');
+        if (!container || typeof THREE === 'undefined' || typeof THREE.GLTFLoader === 'undefined') {
+          if (loaderEl) loaderEl.classList.add('is-done');
+          return;
+        }
+
+        const scene = new THREE.Scene();
+
+        const width = container.clientWidth || 500;
+        const height = container.clientHeight || 500;
+
+        const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
+        camera.position.set(0, 0.05, 5.15);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.18;
+        container.appendChild(renderer.domElement);
+
+        // Iluminação de Estúdio (HDRI RoomEnvironment + 3-Point Warm Gold/Rim)
+        if (typeof THREE.RoomEnvironment !== 'undefined') {
+          const pmremGenerator = new THREE.PMREMGenerator(renderer);
+          scene.environment = pmremGenerator.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+          pmremGenerator.dispose();
+        }
+
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
+        scene.add(ambientLight);
+
+        const keyLight = new THREE.DirectionalLight(0xFFE08A, 1.85);
+        keyLight.position.set(4, 5, 5);
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0x9BB8FF, 1.1);
+        rimLight.position.set(-5, 3, -4);
+        scene.add(rimLight);
+
+        const fillLight = new THREE.PointLight(0xDDAE18, 1.35, 14);
+        fillLight.position.set(0, -2.5, 3.2);
+        scene.add(fillLight);
+
+        const modelPivot = new THREE.Group();
+        scene.add(modelPivot);
+
+        function mountGLTF(gltf) {
+          const root = gltf.scene || gltf.scenes[0];
+          if (!root) return;
+
+          // Centraliza e normaliza escala automaticamente pela bounding box
+          const box = new THREE.Box3().setFromObject(root);
+          const size = box.getSize(new THREE.Vector3());
+          const center = box.getCenter(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+          const targetScale = 2.68 / maxDim;
+
+          root.scale.setScalar(targetScale);
+          root.position.sub(center.multiplyScalar(targetScale));
+
+          modelPivot.add(root);
+
+          // Revelação suave do modelo 3D
+          modelPivot.scale.setScalar(0.86);
+          gsap.to(modelPivot.scale, { x: 1, y: 1, z: 1, duration: 1.1, ease: 'power3.out' });
+
+          if (loaderEl) loaderEl.classList.add('is-done');
+        }
+
+        const gltfLoader = new THREE.GLTFLoader();
+
+        function loadFromBase64Fallback() {
+          const script = document.createElement('script');
+          script.src = 'assets/3d/lampada-3d-rapha-mola.data.js';
+          script.onload = () => {
+            if (!window.__LIGHTBULB_GLB_B64__) {
+              if (loaderEl) loaderEl.classList.add('is-done');
+              return;
+            }
+            const binary = atob(window.__LIGHTBULB_GLB_B64__);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+            gltfLoader.parse(bytes.buffer, '', mountGLTF, () => {
+              if (loaderEl) loaderEl.classList.add('is-done');
+            });
+          };
+          script.onerror = () => {
+            if (loaderEl) loaderEl.classList.add('is-done');
+          };
+          document.body.appendChild(script);
+        }
+
+        // Em file:// usa fallback sem CORS; em http/https carrega o .glb binário direto
+        if (window.location.protocol === 'file:') {
+          loadFromBase64Fallback();
+        } else {
+          gltfLoader.load('assets/3d/lampada-3d-rapha-mola.glb', mountGLTF, undefined, loadFromBase64Fallback);
+        }
+
+        // Interação: Arrastar para girar 360° + Parallax suave no cursor
+        let isDragging = false;
+        let prevX = 0;
+        let prevY = 0;
+        let dragVelX = 0;
+        let dragVelY = 0;
+        let userRotY = 0;
+        let userRotX = 0;
+        let pointerNormX = 0;
+        let pointerNormY = 0;
+
+        container.addEventListener('pointerdown', (e) => {
+          isDragging = true;
+          prevX = e.clientX;
+          prevY = e.clientY;
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          const rect = container.getBoundingClientRect();
+          pointerNormX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          pointerNormY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+
+          if (!isDragging) return;
+          const dx = e.clientX - prevX;
+          const dy = e.clientY - prevY;
+          prevX = e.clientX;
+          prevY = e.clientY;
+          dragVelX = dx * 0.009;
+          dragVelY = dy * 0.006;
+          userRotY += dragVelX;
+          userRotX = Math.max(-0.55, Math.min(0.55, userRotX + dragVelY));
+        });
+
+        window.addEventListener('pointerup', () => {
+          isDragging = false;
+        });
+
+        // Loop de Renderização Contínuo (60fps com pausa fora da viewport)
+        let isHeroVisible = true;
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver((entries) => {
+            isHeroVisible = entries[0].isIntersecting;
+          }, { threshold: 0.05 }).observe(container);
+        }
+
+        const clock = new THREE.Clock();
+        function animate3D() {
+          requestAnimationFrame(animate3D);
+          if (!isHeroVisible) return;
+
+          const t = clock.getElapsedTime();
+
+          if (!isDragging) {
+            userRotY += 0.0038 + dragVelX;
+            userRotX = Math.max(-0.55, Math.min(0.55, userRotX + dragVelY));
+            dragVelX *= 0.92;
+            dragVelY *= 0.92;
+          }
+
+          const targetRotY = userRotY + pointerNormX * 0.16;
+          const targetRotX = userRotX + pointerNormY * 0.1;
+
+          modelPivot.rotation.y += (targetRotY - modelPivot.rotation.y) * 0.08;
+          modelPivot.rotation.x += (targetRotX - modelPivot.rotation.x) * 0.08;
+          modelPivot.position.y = Math.sin(t * 1.45) * 0.07;
+
+          renderer.render(scene, camera);
+        }
+        animate3D();
+
+        // Resize responsivo
+        window.addEventListener('resize', () => {
+          const w = container.clientWidth;
+          const h = container.clientHeight;
+          if (!w || !h) return;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+        });
+      })();
+
+      // 05. Seção Problema & Contadores Numéricos Dinâmicos
+      const tlProblem = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#problema',
+          start: 'top 75%'
+        }
+      });
+
+      tlProblem.from('#problema .section-eyebrow, #problema .section-title, #problema .problem-body', {
+        y: 35,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 0.85,
+        ease: 'power3.out'
+      });
+
+      tlProblem.from('.metric-card', {
+        y: 45,
+        opacity: 0,
+        stagger: 0.1,
+        duration: 0.85,
+        ease: 'power3.out',
+        onStart: () => {
+          const metricElements = document.querySelectorAll('.metric-val');
+          if (metricElements.length >= 4) {
+            const configs = [
+              { el: metricElements[0], target: 9, suffix: '+ Anos' },
+              { el: metricElements[1], target: 40, prefix: '+', suffix: ' Sites' },
+              { el: metricElements[2], target: 90, suffix: '+' },
+              { el: metricElements[3], target: 100, suffix: '%' }
+            ];
+
+            configs.forEach(cfg => {
+              const counter = { val: 0 };
+              gsap.to(counter, {
+                val: cfg.target,
+                duration: 1.8,
+                ease: 'power2.out',
+                onUpdate: () => {
+                  cfg.el.textContent = (cfg.prefix || '') + Math.round(counter.val) + (cfg.suffix || '');
+                }
+              });
+            });
+          }
+        }
+      }, '-=0.45');
+
+      // 06. Seção Projetos — Double Image Showcase (Hover Scroll Desktop + Parallax Mobile Estático)
+      gsap.from('#projetos .section-eyebrow, #projetos .section-title, #projetos .section-subtitle', {
+        y: 30,
+        opacity: 0,
+        stagger: 0.1,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#projetos',
+          start: 'top 80%',
+          once: true
+        }
+      });
+
+      document.querySelectorAll('.emeline-showcase-item').forEach((item, idx) => {
+        gsap.from(item, {
+          y: 40,
+          opacity: 0,
+          duration: 0.85,
+          delay: (idx % 2) * 0.12,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: item,
+            start: 'top 85%',
+            once: true
+          }
+        });
+
+        // Parallax suave no mockup de celular estático (inspirado no Emeline)
+        const mobileMockup = item.querySelector('.emeline-mobile-mockup');
+        if (mobileMockup) {
+          gsap.fromTo(mobileMockup,
+            { y: 12 },
+            {
+              y: -26,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: item,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1.2
+              }
+            }
+          );
+        }
+
+        // Hover vertical scroll linear ultra-fluido em GPU pura (GSAP 60/120fps)
+        const frame = item.querySelector('.emeline-desktop-frame');
+        const img = item.querySelector('.emeline-desktop-scroll-img');
+        if (frame && img) {
+          let scrollTween = null;
+          let isHovering = false;
+
+          const startHoverScroll = () => {
+            const maxScroll = Math.max(0, img.offsetHeight - frame.clientHeight);
+            if (maxScroll <= 10) return;
+
+            const currentY = gsap.getProperty(img, 'y') || 0;
+            const remaining = Math.max(0, maxScroll + currentY);
+            const speed = 220;
+            const duration = Math.max(0.25, remaining / speed);
+
+            if (scrollTween) scrollTween.kill();
+            scrollTween = gsap.to(img, {
+              y: -maxScroll,
+              duration: duration,
+              ease: 'none',
+              force3D: true,
+              overwrite: 'auto'
+            });
+          };
+
+          item.addEventListener('mouseenter', () => {
+            isHovering = true;
+            if (img.complete && img.naturalHeight > 0) {
+              startHoverScroll();
+            } else {
+              img.addEventListener('load', () => {
+                if (isHovering) startHoverScroll();
+              }, { once: true });
+            }
+          });
+
+          item.addEventListener('mouseleave', () => {
+            isHovering = false;
+            const currentY = Math.abs(gsap.getProperty(img, 'y') || 0);
+            if (currentY < 1) return;
+            const returnSpeed = 650;
+            const duration = Math.min(1.2, Math.max(0.25, currentY / returnSpeed));
+
+            if (scrollTween) scrollTween.kill();
+            scrollTween = gsap.to(img, {
+              y: 0,
+              duration: duration,
+              ease: 'power2.out',
+              force3D: true,
+              overwrite: 'auto'
+            });
+          });
+        }
+      });
+
+      // 07. Seção Formatos de Projeto (Offer Cards & Checklist Stagger)
+      gsap.from('#formatos .section-eyebrow, #formatos .section-title, #formatos .section-subtitle', {
+        y: 35,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 0.85,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#formatos',
+          start: 'top 78%'
+        }
+      });
+
+      const offerCards = document.querySelectorAll('.offers-grid .offer-card');
+      if (offerCards.length >= 2) {
+        gsap.from(offerCards[0], {
+          x: -35,
+          opacity: 0,
+          duration: 0.9,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.offers-grid',
+            start: 'top 80%'
+          }
+        });
+
+        gsap.from(offerCards[1], {
+          x: 35,
+          opacity: 0,
+          duration: 0.9,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.offers-grid',
+            start: 'top 80%'
+          }
+        });
+      }
+
+      document.querySelectorAll('.offers-grid .offer-card').forEach((card) => {
+        const items = card.querySelectorAll('.offer-feature-item');
+        gsap.from(items, {
+          x: -15,
+          opacity: 0,
+          stagger: 0.07,
+          duration: 0.6,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 75%'
+          }
+        });
+      });
+
+      gsap.from('.offer-recurrent-strip', {
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.offer-recurrent-strip',
+          start: 'top 85%'
+        }
+      });
+
+      // 08. Seção Como Funciona / Processo (Visual Timeline & Step Cascade)
+      gsap.from('#processo .section-eyebrow, #processo .section-title, #processo .section-subtitle', {
+        y: 35,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 0.85,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#processo',
+          start: 'top 78%'
+        }
+      });
+
+      gsap.from('.process-visual-timeline-banner', {
+        scale: 0.95,
+        opacity: 0,
+        y: 30,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.process-visual-timeline-banner',
+          start: 'top 82%'
+        }
+      });
+
+
+
+      gsap.from('.process-step-box', {
+        y: 40,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.process-timeline-grid',
+          start: 'top 80%'
+        }
+      });
+
+      gsap.from('.process-timeline-footer', {
+        y: 20,
+        opacity: 0,
+        duration: 0.7,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '.process-timeline-footer',
+          start: 'top 90%'
+        }
+      });
+
+      // 09. Seção Quem Sou Eu / Sobre (Retrato, Story & 3 Pilares)
+      gsap.from('.about-visual-card', {
+        x: -45,
+        opacity: 0,
+        rotation: -1.5,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#sobre',
+          start: 'top 75%'
+        }
+      });
+
+      gsap.from('.about-story > *', {
+        y: 30,
+        opacity: 0,
+        stagger: 0.1,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.about-story',
+          start: 'top 75%'
+        }
+      });
+
+      gsap.from('.about-pillar-card', {
+        y: 35,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.about-pillars-grid',
+          start: 'top 80%'
+        }
+      });
+
+      document.querySelectorAll('.pillar-icon').forEach(icon => {
+        icon.addEventListener('mouseenter', () => {
+          gsap.to(icon, { rotate: 360, scale: 1.25, duration: 0.6, ease: 'back.out(2)' });
+        });
+        icon.addEventListener('mouseleave', () => {
+          gsap.to(icon, { rotate: 0, scale: 1, duration: 0.4, ease: 'power2.out' });
+        });
+      });
+
+      // 10. Seção FAQ (Acordeom com Transição GSAP Suave)
+      gsap.from('#faq .section-eyebrow, #faq .section-title', {
+        y: 30,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#faq',
+          start: 'top 80%'
+        }
+      });
+
+      gsap.from('.faq-item', {
+        y: 25,
+        opacity: 0,
+        stagger: 0.08,
+        duration: 0.7,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: '.faq-stack',
+          start: 'top 82%'
+        }
+      });
+
+      document.querySelectorAll('.faq-item').forEach(item => {
+        const summary = item.querySelector('.faq-question');
+        const answer = item.querySelector('.faq-answer');
+
+        if (summary && answer) {
+          summary.addEventListener('click', (e) => {
+            if (item.open) {
+              e.preventDefault();
+              gsap.to(answer, {
+                height: 0,
+                opacity: 0,
+                duration: 0.35,
+                ease: 'power2.inOut',
+                onComplete: () => {
+                  item.removeAttribute('open');
+                  answer.style.height = '';
+                  answer.style.opacity = '';
+                }
+              });
+            } else {
+              e.preventDefault();
+              item.setAttribute('open', '');
+              const fullHeight = answer.scrollHeight;
+              gsap.fromTo(answer,
+                { height: 0, opacity: 0 },
+                {
+                  height: fullHeight,
+                  opacity: 1,
+                  duration: 0.35,
+                  ease: 'power2.out',
+                  onComplete: () => {
+                    answer.style.height = '';
+                  }
+                }
+              );
+            }
+          });
+        }
+      });
+
+      // 11. Seção Contato (Ramos Flutuantes & Formulário)
+      gsap.to('.contact-corner-decor img', {
+        y: -10,
+        rotation: 1.5,
+        duration: 5,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut'
+      });
+
+      gsap.from('.contact-corner-decor', {
+        opacity: 0,
+        scale: 0.85,
+        y: -30,
+        duration: 1.2,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#contato',
+          start: 'top 75%'
+        }
+      });
+
+      gsap.from('.contact-layout > div:first-child', {
+        x: -35,
+        opacity: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.contact-layout',
+          start: 'top 78%'
+        }
+      });
+
+      gsap.from('.contact-layout form', {
+        x: 35,
+        opacity: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '.contact-layout',
+          start: 'top 78%'
+        }
+      });
+
+      // 12. Microinteração Magnética em Botões (Desktop)
+      if (window.innerWidth >= 992) {
+        document.querySelectorAll('.btn-primary, .btn-secondary-dark, .btn-secondary-light').forEach(btn => {
+          const xTo = gsap.quickTo(btn, 'x', { duration: 0.4, ease: 'power2.out' });
+          const yTo = gsap.quickTo(btn, 'y', { duration: 0.4, ease: 'power2.out' });
+
+          btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const relX = e.clientX - (rect.left + rect.width / 2);
+            const relY = e.clientY - (rect.top + rect.height / 2);
+            xTo(relX * 0.28);
+            yTo(relY * 0.28);
+          });
+
+          btn.addEventListener('mouseleave', () => {
+            xTo(0);
+            yTo(0);
+          });
+        });
+      }
+
+      // 13. Navegação Suave com ScrollToPlugin
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const targetId = this.getAttribute('href');
+          if (!targetId || targetId === '#') return;
+          const targetEl = document.querySelector(targetId);
+          if (targetEl) {
+            e.preventDefault();
+            const nav = document.getElementById('main-nav');
+            if (nav && nav.classList.contains('is-open')) {
+              nav.classList.remove('is-open');
+            }
+            gsap.to(window, {
+              duration: 0.65,
+              scrollTo: { y: targetEl, offsetY: 20, autoKill: true },
+              ease: 'power2.out',
+              onComplete: () => {
+                history.pushState(null, null, targetId);
+              }
+            });
+          }
+        });
+      });
+
+      // 14. Recálculo ao finalizar carregamento de fontes e mídias
+      window.addEventListener('load', () => {
+        ScrollTrigger.refresh();
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Champions Oficial — Estudo de Caso | Raphael Mola</title>
+  <meta name="description" content="Estudo de caso Champions Oficial: vitrine digital e catálogo de receptores TV Box com +68% em pedidos comerciais diretos.">
+  <link rel="shortcut icon" href="assets/img/icone_portifa_raphael.png" type="image/x-icon">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Champions Oficial — Case Study | Raphael Mola">
+  <meta property="og:description" content="Vitrine digital de alta performance desenvolvida para impulsionar pedidos comerciais diretos.">
+  <meta property="og:image" content="assets/img/case-champions-showcase.jpg">
+
+  <!-- GSAP 3.14.2 -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url('fonts/QGYvz_MVcBeNP4NJtEtq.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url('fonts/QGYvz_MVcBeNP4NJtEtq.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 800;
+      font-display: swap;
+      src: url('fonts/QGYvz_MVcBeNP4NJtEtq.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url('fonts/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2') format('woff2');
+    }
+
+    :root {
+      --bg: #090909;
+      --bg-elevated: #111111;
+      --bg-card: #141414;
+      --gold: #DDAE18;
+      --gold-hover: #F2C230;
+      --gold-glow: rgba(221, 174, 24, 0.22);
+      --text-title: #FFFFFF;
+      --text-body: #CCCCCC;
+      --text-muted: #8A8A8A;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+
+      --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'SF Mono', Consolas, monospace;
+
+      --radius: 10px;
+      --radius-lg: 18px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-body);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Barra de Leitura Discreta */
+    .reading-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--gold);
+      z-index: 1001;
+      transition: width 0.08s linear;
+    }
+
+    /* Header Minimalista */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(9, 9, 9, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .header-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-body);
+      text-decoration: none;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .header-back-link:hover {
+      color: var(--gold);
+      transform: translateX(-3px);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.72rem 1.45rem;
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #090909;
+      border: 1px solid var(--gold);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-hover);
+      border-color: var(--gold-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 26px var(--gold-glow);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #FFFFFF;
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ==========================================================================
+       01. HERO EDITORIAL CLEAN (INSPIRAÇÃO EMELINE SINGLE PORTFOLIO)
+       ========================================================================== */
+    .case-hero {
+      padding: clamp(4rem, 7vw, 6.5rem) 0 clamp(3rem, 5vw, 4.5rem) 0;
+    }
+
+    .hero-editorial-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: clamp(2.5rem, 6vw, 5.5rem);
+      align-items: start;
+      margin-bottom: clamp(3.5rem, 6vw, 5rem);
+    }
+
+    .case-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 5.5vw, 4.75rem);
+      font-weight: 800;
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      color: var(--text-title);
+      margin-bottom: 1.25rem;
+    }
+
+    .case-subtitle {
+      font-size: clamp(1.08rem, 1.4vw, 1.26rem);
+      color: var(--text-muted);
+      line-height: 1.65;
+      max-width: 580px;
+    }
+
+    /* Lista Limpa de Metadados (Estilo Emeline — sem caixas pesadas) */
+    .case-meta-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+      padding-top: 0.25rem;
+    }
+
+    .case-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1.5rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .case-meta-key {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .case-meta-val {
+      color: #FFFFFF;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .case-meta-val.gold {
+      color: var(--gold);
+    }
+
+    .case-meta-link {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: opacity 0.2s ease;
+    }
+
+    .case-meta-link:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       IMAGENS PURAS SEM JANELA DE NAVEGADOR (GALERIA EDITORIAL)
+       ========================================================================== */
+    .pure-media-frame {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #121212;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .pure-media-frame:hover {
+      border-color: rgba(221, 174, 24, 0.4);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.75);
+    }
+
+    .pure-media-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Frame com Hover-Scroll Vertical Limpo (compositing isolado 60/120fps) */
+    .pure-media-frame.is-scrollable {
+      aspect-ratio: 16 / 10;
+      contain: layout paint;
+      isolation: isolate;
+    }
+
+    .pure-media-frame.is-scrollable.tall-ratio {
+      aspect-ratio: 4 / 3.4;
+    }
+
+    .pure-media-frame.is-scrollable img {
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      will-change: transform;
+    }
+
+    .media-subtle-hint {
+      position: absolute;
+      bottom: 1.15rem;
+      right: 1.15rem;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(9, 9, 9, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.88);
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .pure-media-frame.is-scrollable:hover .media-subtle-hint {
+      opacity: 0;
+    }
+
+    .pure-media-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .pure-media-caption h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .pure-media-caption p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       02. DESAFIO & SOLUÇÃO (EDITORIAL LIMPO, SEM POLUIÇÃO)
+       ========================================================================== */
+    .editorial-section {
+      padding: clamp(4rem, 7vw, 6.5rem) 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .two-col-narrative {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+
+    .narrative-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .narrative-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: #FFFFFF;
+      margin-bottom: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .clean-list li {
+      padding-left: 1.25rem;
+      border-left: 1px solid var(--border-strong);
+      font-size: 0.96rem;
+      color: var(--text-body);
+      line-height: 1.65;
+    }
+
+    .clean-list.gold-border li {
+      border-left-color: rgba(221, 174, 24, 0.55);
+    }
+
+    .clean-list li strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       03. GALERIA EDITORIAL DE IMAGENS PURAS
+       ========================================================================== */
+    .gallery-stack {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(3rem, 5vw, 4.5rem);
+    }
+
+    .gallery-row-asymmetric {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: clamp(2rem, 4vw, 3rem);
+      align-items: start;
+    }
+
+    .gallery-intro {
+      max-width: 620px;
+      margin-bottom: clamp(2.5rem, 4vw, 3.75rem);
+    }
+
+    .gallery-intro h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.65rem;
+    }
+
+    .gallery-intro p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* ==========================================================================
+       04. DEPOIMENTO EDITORIAL CLEAN
+       ========================================================================== */
+    .testimonial-clean {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+      padding: clamp(2.5rem, 4.5vw, 3.75rem);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+    }
+
+    .testimonial-photo {
+      width: 160px;
+      height: 200px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+    }
+
+    .testimonial-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .testimonial-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2vw, 1.65rem);
+      font-weight: 500;
+      line-height: 1.5;
+      color: #FFFFFF;
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial-author {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .testimonial-author strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       05. PRÓXIMOS PROJETOS & FECHAMENTO
+       ========================================================================== */
+    .next-projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.25rem;
+      margin-bottom: 4.5rem;
+    }
+
+    .next-card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      group: true;
+    }
+
+    .next-card-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #121212;
+      margin-bottom: 1.15rem;
+    }
+
+    .next-card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .next-card:hover .next-card-thumb img {
+      transform: scale(1.04);
+    }
+
+    .next-card-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 0.25rem;
+      transition: color 0.25s ease;
+    }
+
+    .next-card:hover .next-card-title {
+      color: var(--gold);
+    }
+
+    .next-card-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .closing-cta {
+      text-align: center;
+      padding: clamp(3rem, 5vw, 4.5rem) 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .closing-cta h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.02em;
+    }
+
+    .closing-cta p {
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0 auto 2rem auto;
+    }
+
+    .closing-cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .case-footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #666666;
+    }
+
+    /* ==========================================================================
+       LIGHTBOX CLEAN
+       ========================================================================== */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(5, 5, 5, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .lightbox-modal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-content-box {
+      max-width: 92vw;
+      max-height: 90vh;
+      overflow: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: #0A0A0A;
+      transform: scale(0.96);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .lightbox-modal.is-open .lightbox-content-box {
+      transform: scale(1);
+    }
+
+    .lightbox-img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .lightbox-close-btn {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lightbox-close-btn:hover {
+      background: var(--gold);
+      color: #090909;
+      border-color: var(--gold);
+    }
+
+    /* Responsividade */
+    @media (max-width: 960px) {
+      .hero-editorial-grid,
+      .two-col-narrative,
+      .gallery-row-asymmetric,
+      .next-projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .testimonial-clean {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .testimonial-photo {
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 1.25rem;
+      }
+      .pure-media-caption {
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="reading-progress-bar" id="progressBar"></div>
+
+  <!-- Header Minimalista -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html#projetos" class="header-back-link">
+          ← Voltar aos Projetos
+        </a>
+        <a href="https://wa.me/5511999999999?text=Olá%20Raphael,%20vi%20o%20case%20Champions%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.78rem;">
+          Falar no WhatsApp ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ====================================================================
+         01. HERO EDITORIAL LIMPA (ESTILO EMELINE)
+         ==================================================================== -->
+    <section class="case-hero">
+      <div class="container">
+
+        <div class="hero-editorial-grid">
+          <div>
+            <h1 class="case-title">Champions Oficial</h1>
+            <p class="case-subtitle">
+              Vitrine digital e catálogo interativo de alta conversão para uma linha de receptores TV Box — pensado para acelerar pedidos de parceiros e revendedores direto no celular.
+            </p>
+          </div>
+
+          <div class="case-meta-list">
+            <div class="case-meta-row">
+              <span class="case-meta-key">Cliente</span>
+              <span class="case-meta-val">Champions Oficial</span>
+            </div>
+            <div class="case-meta-row">
+              <span class="case-meta-key">Entrega</span>
+              <span class="case-meta-val">Estratégia, UX/UI &amp; Código Autoral</span>
+            </div>
+            <div class="case-meta-row">
+              <span class="case-meta-key">Prazo</span>
+              <span class="case-meta-val">45 dias</span>
+            </div>
+            <div class="case-meta-row">
+              <span class="case-meta-key">Impacto</span>
+              <span class="case-meta-val gold">+68% em pedidos diretos</span>
+            </div>
+            <div class="case-meta-row">
+              <span class="case-meta-key">Site</span>
+              <a href="https://champions-oficial.com/" target="_blank" rel="noopener noreferrer" class="case-meta-link">
+                champions-oficial.com ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Imagem Principal Pura (Sem Barra de Navegador, Hover-Scroll + Zoom) -->
+        <div class="pure-media-frame is-scrollable" data-zoom-src="assets/champions-home-v2.jpg">
+          <img src="assets/champions-home-v2.jpg" alt="Página inicial Champions Oficial" loading="eager" fetchpriority="high" decoding="async">
+          <span class="media-subtle-hint">Passe o mouse para rolar • Clique para ampliar</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         02. DESAFIO & SOLUÇÃO (CLEAN & ESCANEÁVEL)
+         ==================================================================== -->
+    <section class="editorial-section">
+      <div class="container">
+        <div class="two-col-narrative">
+
+          <div>
+            <span class="narrative-label">01 — O Desafio</span>
+            <h2 class="narrative-heading">Produto de alta procura preso a catálogos estáticos</h2>
+            <ul class="clean-list">
+              <li><strong>Atendimento manual travado:</strong> revendedores perdiam tempo tirando dúvidas básicas de ficha técnica antes de fechar pedidos.</li>
+              <li><strong>Falta de presença proprietária:</strong> era preciso posicionar a marca com autoridade visual à altura do hardware.</li>
+              <li><strong>Agilidade sem ruído:</strong> entregar do zero em 45 dias com velocidade máxima no 4G, sem camadas lentas de agência.</li>
+            </ul>
+          </div>
+
+          <div>
+            <span class="narrative-label">02 — A Solução</span>
+            <h2 class="narrative-heading">Publicidade, UX e código sob medida em um só fluxo</h2>
+            <ul class="clean-list gold-border">
+              <li><strong>Direção de arte focada em produto:</strong> destaque fotográfico limpo e hierarquia clara que valorizam cada modelo.</li>
+              <li><strong>Decisão em poucos toques:</strong> protótipo validado antes da programação para levar o comprador direto ao pedido.</li>
+              <li><strong>Código autoral ultraleve:</strong> carregamento instantâneo no celular para quem negocia e compra na rua.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         03. GALERIA EDITORIAL PURA (SEM JANELAS DE NAVEGADOR)
+         ==================================================================== -->
+    <section class="editorial-section">
+      <div class="container">
+
+        <div class="gallery-intro">
+          <h2>Do protótipo ao produto publicado</h2>
+          <p>Cada interface foi validada antes do código. Clique em qualquer imagem para inspecionar em alta resolução.</p>
+        </div>
+
+        <div class="gallery-stack">
+
+          <!-- 1. Protótipo Inicial (Design Thinking) -->
+          <div>
+            <div class="pure-media-frame" data-zoom-src="assets/img/champions/prototipo-inicial.PNG">
+              <img src="assets/img/champions/prototipo-inicial.PNG" alt="Protótipo inicial validado Champions Oficial" loading="lazy" decoding="async">
+            </div>
+            <div class="pure-media-caption">
+              <h3>Protótipo inicial &amp; arquitetura</h3>
+              <p>Fluxo validado com o cliente antes da escrita do código final.</p>
+            </div>
+          </div>
+
+          <!-- 2. Linha Assimétrica Limpa: Produto (Hover Scroll) + Mobile Mockup -->
+          <div class="gallery-row-asymmetric">
+
+            <div>
+              <div class="pure-media-frame is-scrollable tall-ratio" data-zoom-src="assets/champions-produto-v2.jpg">
+                <img src="assets/champions-produto-v2.jpg" alt="Página de produto Champions Oficial" loading="lazy" decoding="async">
+                <span class="media-subtle-hint">Passe o mouse para rolar</span>
+              </div>
+              <div class="pure-media-caption">
+                <h3>Página de produto</h3>
+                <p>Ficha técnica clara para decisão rápida de compra.</p>
+              </div>
+            </div>
+
+            <div>
+              <div class="pure-media-frame" data-zoom-src="assets/img/champions/champions-mobile.jpg">
+                <img src="assets/img/champions/champions-mobile.jpg" alt="Versão Mobile Champions Oficial" loading="lazy" decoding="async">
+              </div>
+              <div class="pure-media-caption">
+                <h3>Experiência mobile</h3>
+                <p>Navegação fluida e atalho direto para o WhatsApp comercial.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- 3. Visão Geral / Detalhes -->
+          <div>
+            <div class="pure-media-frame" data-zoom-src="assets/img/champions/champions-paginas-detalhes.jpg">
+              <img src="assets/img/champions/champions-paginas-detalhes.jpg" alt="Especificações e detalhes Champions Oficial" loading="lazy" decoding="async">
+            </div>
+            <div class="pure-media-caption">
+              <h3>Comparativo e detalhes técnicos</h3>
+              <p>Organização visual dos modelos, especificações e acessórios.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         04. DEPOIMENTO DO CLIENTE
+         ==================================================================== -->
+    <section class="editorial-section">
+      <div class="container">
+        <div class="testimonial-clean">
+          <div class="testimonial-photo">
+            <img src="assets/img/champions/champion-hussein-depoimento.png" alt="Hussein — Champions Oficial" loading="lazy" decoding="async">
+          </div>
+          <div>
+            <p class="testimonial-quote">
+              “O Raphael foi atencioso desde o primeiro momento e conseguiu captar a ideia desde o início do processo. Nos surpreendemos com a velocidade em que o projeto foi finalizado e com a qualidade do resultado. O site superou nossas expectativas!”
+            </p>
+            <div class="testimonial-author">
+              <strong>Hussein</strong> — Gestão Comercial &amp; Operações, Champions Oficial
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         05. PRÓXIMOS PROJETOS & CONTATO
+         ==================================================================== -->
+    <section class="editorial-section">
+      <div class="container">
+
+        <div class="gallery-intro">
+          <h2>Próximos projetos</h2>
+        </div>
+
+        <div class="next-projects-grid">
+          <a href="case-tks.html" class="next-card">
+            <div class="next-card-thumb">
+              <img src="assets/tks-home-v1.jpg" alt="TKS Tecnologia" loading="lazy" decoding="async">
+            </div>
+            <h3 class="next-card-title">TKS Tecnologia ↗</h3>
+            <p class="next-card-sub">Portal B2B &amp; Catálogo Industrial • +180% em cotações</p>
+          </a>
+
+          <a href="case-kor-people.html" class="next-card">
+            <div class="next-card-thumb">
+              <img src="assets/img/kor-people/kor-people-home-desktop.png" alt="Kor People" loading="lazy" decoding="async">
+            </div>
+            <h3 class="next-card-title">Kor People ↗</h3>
+            <p class="next-card-sub">SaaS B2B &amp; HR Tech • +140% em solicitações de orçamento</p>
+          </a>
+        </div>
+
+        <div class="closing-cta">
+          <h3>Quer elevar a presença digital do seu negócio?</h3>
+          <p>Você fala diretamente comigo do briefing à publicação no ar, sem intermediários.</p>
+          <div class="closing-cta-actions">
+            <a href="https://wa.me/5511999999999?text=Olá%20Raphael,%20vi%20o%20case%20Champions%20e%20gostaria%20de%20um%20orçamento" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Conversar no WhatsApp →
+            </a>
+            <a href="index.html#projetos" class="btn btn-ghost">
+              Ver todos os projetos
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="case-footer">
+    <div class="container">
+      © 2026 Raphael Mola • Design &amp; Código Autoral
+    </div>
+  </footer>
+
+  <!-- Lightbox Clean -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Visualizador em alta resolução">
+    <button class="lightbox-close-btn" id="lightboxClose" aria-label="Fechar">✕</button>
+    <div class="lightbox-content-box">
+      <img src="" alt="" id="lightboxImg" class="lightbox-img">
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Barra de progresso de leitura
+      const progressBar = document.getElementById('progressBar');
+      window.addEventListener('scroll', () => {
+        const total = document.documentElement.scrollHeight - window.innerHeight;
+        if (total > 0 && progressBar) {
+          progressBar.style.width = Math.min(100, Math.max(0, (window.scrollY / total) * 100)) + '%';
+        }
+      }, { passive: true });
+
+      // 2. Hover-Scroll linear instantâneo em GPU pura (sem atraso de ease-in, 60/120fps)
+      document.querySelectorAll('.pure-media-frame.is-scrollable').forEach(frame => {
+        const img = frame.querySelector('img');
+        if (!img) return;
+
+        let scrollTween = null;
+
+        frame.addEventListener('mouseenter', () => {
+          const maxScroll = Math.max(0, img.offsetHeight - frame.clientHeight);
+          if (maxScroll <= 10 || typeof gsap === 'undefined') return;
+
+          const currentY = gsap.getProperty(img, 'y') || 0;
+          const remaining = Math.max(0, maxScroll + currentY);
+          const speed = 220; // px/seg constante (linear = resposta imediata e lisa)
+          const duration = Math.max(0.25, remaining / speed);
+
+          if (scrollTween) scrollTween.kill();
+          scrollTween = gsap.to(img, {
+            y: -maxScroll,
+            duration: duration,
+            ease: 'none',
+            force3D: true,
+            overwrite: 'auto'
+          });
+        });
+
+        frame.addEventListener('mouseleave', () => {
+          if (typeof gsap === 'undefined') return;
+          const currentY = Math.abs(gsap.getProperty(img, 'y') || 0);
+          if (currentY < 1) return;
+          const returnSpeed = 650;
+          const duration = Math.min(1.2, Math.max(0.25, currentY / returnSpeed));
+
+          if (scrollTween) scrollTween.kill();
+          scrollTween = gsap.to(img, {
+            y: 0,
+            duration: duration,
+            ease: 'power2.out',
+            force3D: true,
+            overwrite: 'auto'
+          });
+        });
+      });
+
+      // 3. Reveal suave e seguro (IntersectionObserver — nunca deixa nada invisível)
+      const hasGSAP = typeof gsap !== 'undefined';
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (hasGSAP && !prefersReducedMotion) {
+        gsap.fromTo('.case-title, .case-subtitle, .case-meta-list',
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, stagger: 0.08, duration: 0.7, ease: 'power3.out', clearProps: 'transform,opacity' }
+        );
+
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            gsap.fromTo(entry.target,
+              { y: 24, opacity: 0.15 },
+              { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', clearProps: 'transform,opacity' }
+            );
+            obs.unobserve(entry.target);
+          });
+        }, { rootMargin: '0px 0px -30px 0px', threshold: 0.05 });
+
+        document.querySelectorAll('.pure-media-frame, .testimonial-clean, .next-card').forEach(el => {
+          revealObserver.observe(el);
+        });
+      }
+
+      // 4. Lightbox limpo
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxClose = document.getElementById('lightboxClose');
+      let isOpen = false;
+
+      function openLightbox(src, alt) {
+        if (!src || !lightboxModal || !lightboxImg) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || 'Imagem ampliada';
+        lightboxModal.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        isOpen = true;
+      }
+
+      function closeLightbox() {
+        if (!isOpen || !lightboxModal) return;
+        lightboxModal.classList.remove('is-open');
+        document.body.style.overflow = '';
+        isOpen = false;
+        setTimeout(() => {
+          if (!isOpen && lightboxImg) lightboxImg.src = '';
+        }, 280);
+      }
+
+      document.querySelectorAll('[data-zoom-src]').forEach(el => {
+        el.addEventListener('click', () => {
+          const img = el.querySelector('img');
+          openLightbox(el.getAttribute('data-zoom-src'), img ? img.alt : '');
+        });
+      });
+
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightboxModal) {
+        lightboxModal.addEventListener('click', (e) => {
+          if (e.target === lightboxModal) closeLightbox();
+        });
+      }
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isOpen) closeLightbox();
+      });
+    });
+  </script>
+
+</body>
+</html>

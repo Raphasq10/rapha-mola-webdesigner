@@ -2120,7 +2120,7 @@
               <div class="emeline-mobile-mockup" aria-hidden="true">
                 <div class="emeline-mobile-screen">
                   <img
-                    src="assets/img/champions/screencapture-champions-oficial-2025-02-26-20_49_28.png"
+                    src="assets/img/champions/champions-oficial.com_(Samsung Galaxy A55) (1).png"
                     alt="Versão Mobile Champions Oficial"
                     loading="lazy"
                     decoding="async"
@@ -2764,7 +2764,7 @@
             <div class="contact-direct-box">
               <span style="font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text-dark-muted);">PREFERE AGILIDADE NO WHATSAPP?</span>
               
-              <a href="https://wa.me/5511999999999?text=Ol%C3%A1%20Raphael,%20gostaria%20de%20um%20diagn%C3%B3stico%20para%20o%20meu%20site" target="_blank" rel="noopener" class="btn btn-primary" style="width: fit-content;">
+              <a href="https://wa.me/5545998129385?text=Ol%C3%A1%20Raphael,%20gostaria%20de%20um%20diagn%C3%B3stico%20para%20o%20meu%20site" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: fit-content;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
                 <span>CHAMAR NO WHATSAPP →</span>
               </a>
@@ -2776,32 +2776,32 @@
             </div>
           </div>
 
-          <!-- Formulário Sheet Monkey Integrado com Seletor de Formato -->
+          <!-- Formulário Sheet Monkey Integrado (Google Sheets) -->
           <form 
+            id="form-diagnostico"
             class="form-grid" 
-            action="https://api.sheetmonkey.io/form/YOUR_ENDPOINT" 
+            action="https://api.sheetmonkey.io/form/ntBhUEAF9ksE55UCYvDWJx" 
             method="POST"
-            onsubmit="event.preventDefault(); alert('Obrigado! Seu pedido de diagnóstico foi registrado. Retornarei em até 24h úteis.');"
           >
             
             <div class="form-group">
               <label class="form-label" for="form-nome">Nome Completo *</label>
-              <input type="text" id="form-nome" name="Nome" class="form-input" placeholder="Ex: Raphael Mola" required>
+              <input type="text" id="form-nome" name="name" class="form-input" placeholder="Ex: Raphael Mola" required>
             </div>
 
             <div class="form-group">
               <label class="form-label" for="form-whatsapp">WhatsApp com DDD *</label>
-              <input type="tel" id="form-whatsapp" name="WhatsApp" class="form-input" placeholder="(11) 99999-9999" required>
+              <input type="tel" id="form-whatsapp" name="telefone" class="form-input" placeholder="(45) 99999-9999" required>
             </div>
 
             <div class="form-group">
               <label class="form-label" for="form-email">E-mail Profissional *</label>
-              <input type="email" id="form-email" name="Email" class="form-input" placeholder="seu@empresa.com" required>
+              <input type="email" id="form-email" name="email" class="form-input" placeholder="seu@empresa.com" required>
             </div>
 
             <div class="form-group">
               <label class="form-label" for="form-formato">Qual formato te interessa? *</label>
-              <select id="form-formato" name="Formato" class="form-select" required>
+              <select id="form-formato" name="formato" class="form-select" required>
                 <option value="" disabled selected>Selecione uma opção...</option>
                 <option value="Site Essencial">Site Essencial (Pequenos negócios / Rápido / 5 a 10 dias)</option>
                 <option value="Projeto Sob Medida">Projeto Sob Medida (Startups / B2B / Custom)</option>
@@ -2811,16 +2811,14 @@
 
             <div class="form-group">
               <label class="form-label" for="form-mensagem">Conte em poucas linhas o que você precisa *</label>
-              <textarea id="form-mensagem" name="Mensagem" rows="3" class="form-textarea" placeholder="Descreva seu momento atual, prazos e metas..." required></textarea>
+              <textarea id="form-mensagem" name="mensagem" rows="3" class="form-textarea" placeholder="Descreva seu momento atual, prazos e metas..." required></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+            <button type="submit" id="btn-submit-diagnostico" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
               ENVIAR E RECEBER DIAGNÓSTICO →
             </button>
 
-            <div class="form-microcopy">
-              [Endpoint Integrado: Sheet Monkey → SIM Hub / Google Sheets]
-            </div>
+            <div id="form-feedback" class="form-microcopy" style="display: none; font-size: 0.85rem; margin-top: 0.25rem;" aria-live="polite"></div>
 
           </form>
 
@@ -3597,7 +3595,79 @@
         });
       });
 
-      // 14. Recálculo ao finalizar carregamento de fontes e mídias
+      // 14. Envio Real do Formulário para o Sheet Monkey (Google Sheets)
+      const diagForm = document.getElementById('form-diagnostico');
+      const diagBtn = document.getElementById('btn-submit-diagnostico');
+      const diagFeedback = document.getElementById('form-feedback');
+
+      if (diagForm && diagBtn) {
+        diagForm.addEventListener('submit', async (event) => {
+          event.preventDefault();
+          const originalLabel = diagBtn.textContent;
+          diagBtn.disabled = true;
+          diagBtn.textContent = 'ENVIANDO...';
+          if (diagFeedback) {
+            diagFeedback.style.display = 'none';
+          }
+
+          const name = document.getElementById('form-nome').value.trim();
+          const telefone = document.getElementById('form-whatsapp').value.trim();
+          const email = document.getElementById('form-email').value.trim();
+          const formato = document.getElementById('form-formato').value;
+          const mensagemRaw = document.getElementById('form-mensagem').value.trim();
+          const mensagem = formato ? `[${formato}] ${mensagemRaw}` : mensagemRaw;
+          const dataHora = new Date().toLocaleString('pt-BR');
+          const userAgentCompleto = navigator.userAgent;
+
+          let navegadorSimplificado = 'Desconhecido';
+          if (userAgentCompleto.includes('Edg')) navegadorSimplificado = 'Microsoft Edge';
+          else if (userAgentCompleto.includes('Chrome') && !userAgentCompleto.includes('OPR') && !userAgentCompleto.includes('Brave')) navegadorSimplificado = 'Google Chrome';
+          else if (userAgentCompleto.includes('Firefox')) navegadorSimplificado = 'Mozilla Firefox';
+          else if (userAgentCompleto.includes('Safari') && !userAgentCompleto.includes('Chrome')) navegadorSimplificado = 'Apple Safari';
+          else if (userAgentCompleto.includes('OPR') || userAgentCompleto.includes('Opera')) navegadorSimplificado = 'Opera';
+
+          try {
+            const resp = await fetch('https://api.sheetmonkey.io/form/ntBhUEAF9ksE55UCYvDWJx', {
+              method: 'POST',
+              headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                name,
+                email,
+                telefone,
+                formato,
+                mensagem,
+                dataHora,
+                navegadorCompleto: userAgentCompleto,
+                navegadorSimplificado
+              })
+            });
+
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+
+            diagForm.reset();
+            if (diagFeedback) {
+              diagFeedback.textContent = '✓ Mensagem enviada! Retornarei em até 24h úteis.';
+              diagFeedback.style.color = '#27C93F';
+              diagFeedback.style.display = 'block';
+            }
+          } catch (err) {
+            console.error('Erro ao enviar formulário:', err);
+            if (diagFeedback) {
+              diagFeedback.textContent = 'Não foi possível enviar agora. Se preferir, me chame direto no WhatsApp ao lado.';
+              diagFeedback.style.color = '#FF6B6B';
+              diagFeedback.style.display = 'block';
+            }
+          } finally {
+            diagBtn.disabled = false;
+            diagBtn.textContent = originalLabel;
+          }
+        });
+      }
+
+      // 15. Recálculo ao finalizar carregamento de fontes e mídias
       window.addEventListener('load', () => {
         ScrollTrigger.refresh();
       });

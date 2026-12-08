@@ -1,0 +1,14 @@
+[build]
+  publish = "v2"
+
+[[redirects]]
+  from = "/v2/*"
+  to = "/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/v2"
+  to = "/"
+  status = 301
+  force = true
